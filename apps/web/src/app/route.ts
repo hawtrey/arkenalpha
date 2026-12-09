@@ -25,6 +25,12 @@ export function usePath() {
     scrollFor.current = null;
   }, [path]);
 
+  // El navegador busca el ancla (/#preguntas) antes de que React pinte la página: se repite aquí.
+  useLayoutEffect(() => {
+    const id = decodeURIComponent(window.location.hash.slice(1));
+    if (id) document.getElementById(id)?.scrollIntoView();
+  }, []);
+
   const navigate = useCallback((to: string, replace = false) => {
     window.history[replace ? "replaceState" : "pushState"](null, "", to);
     scrollFor.current = replace ? null : to;
