@@ -7,6 +7,7 @@ apps/web/        la web
 assets/brand/    logo original
 docs/            documentación y decisiones
 scripts/         utilidades del repositorio
+supabase/        base de datos: configuración, migraciones y pruebas
 packages/        código compartido (aún no existe)
 ```
 

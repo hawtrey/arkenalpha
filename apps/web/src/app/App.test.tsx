@@ -1,6 +1,9 @@
 import { render, screen } from "@testing-library/react";
-import { expect, test } from "vitest";
+import { expect, test, vi } from "vitest";
 import App from "./App";
+
+// Sin Supabase configurado, la web debe seguir funcionando.
+vi.mock("@/lib/supabase", () => ({ supabase: null }));
 
 test("la portada muestra el titular, la marca y el pie", () => {
   render(<App />);

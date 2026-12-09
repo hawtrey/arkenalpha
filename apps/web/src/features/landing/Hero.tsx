@@ -1,7 +1,7 @@
 import { Button } from "@/components/ui/button";
 import { BranchGraph } from "./BranchGraph";
 
-export function Hero() {
+export function Hero({ onCreateAccount }: { onCreateAccount?: () => void }) {
   return (
     <section className="mx-auto grid max-w-6xl items-center gap-10 px-6 pb-12 pt-10 lg:grid-cols-[5fr_7fr] lg:pt-16">
       <div className="max-w-xl">
@@ -13,7 +13,7 @@ export function Hero() {
           el siguiente paso. Tú apruebas cada orden.
         </p>
         <div className="mt-9 flex flex-wrap gap-3">
-          <Button size="lg" disabled>
+          <Button size="lg" disabled={!onCreateAccount} onClick={onCreateAccount}>
             Crear cuenta
           </Button>
           <Button size="lg" variant="outline" disabled>
