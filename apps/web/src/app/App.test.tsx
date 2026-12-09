@@ -1,6 +1,6 @@
-import { fireEvent, render, screen } from "@testing-library/react";
+import { fireEvent, render, screen, within } from "@testing-library/react";
 import { expect, test, vi } from "vitest";
-import { DOWNLOAD_URL } from "@/lib/brand";
+import { DOWNLOAD_URL, REPO_URL } from "@/lib/brand";
 import App from "./App";
 
 // Sin Supabase configurado, la web debe seguir funcionando.
@@ -38,4 +38,13 @@ test("aprobar la orden de ejemplo anima la respuesta con LazyMotion", async () =
   render(<App />);
   fireEvent.click(screen.getByRole("button", { name: "Aprobar" }));
   expect(await screen.findByText("Aprobada. La orden está en camino.")).toBeTruthy();
+});
+
+test("la cabecera enlaza al repositorio oficial y a la descarga", () => {
+  render(<App />);
+  const header = screen.getByRole("banner");
+  const link = (name: string) => within(header).getByRole("link", { name }).getAttribute("href");
+  expect(link("ArkenAlpha en GitHub")).toBe(REPO_URL);
+  expect(link("Descargar para Windows")).toBe(DOWNLOAD_URL);
+  expect(DOWNLOAD_URL.startsWith(REPO_URL)).toBe(true);
 });

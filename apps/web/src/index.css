@@ -106,6 +106,8 @@
   html {
     @apply font-sans;
     color-scheme: dark;
+    /* Los enlaces a secciones no quedan bajo la cabecera fija. */
+    scroll-padding-top: 5rem;
   }
   body {
     @apply bg-background text-foreground antialiased;

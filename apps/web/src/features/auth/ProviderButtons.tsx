@@ -1,6 +1,7 @@
 import { type ReactNode, useState } from "react";
+import { GitHubIcon } from "@/components/brand-icons";
 import { Button } from "@/components/ui/button";
-import { GitHubIcon, GoogleIcon } from "./icons";
+import { GoogleIcon } from "./icons";
 import { errorMessage, FALLBACK_ERROR } from "./messages";
 import { type OAuthProvider, signInWithProvider } from "./modes";
 
