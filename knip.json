@@ -3,7 +3,7 @@
   "workspaces": {
     ".": {},
     "apps/web": {
-      "ignore": ["src/components/ui/**", "src/lib/utils.ts", "src/lib/database.types.ts"]
+      "ignore": ["src/components/ui/**", "src/lib/database.types.ts"]
     }
   }
 }

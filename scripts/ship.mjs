@@ -26,7 +26,7 @@ try {
   const open = read("gh", ["pr", "list", "--head", branch, "--state", "open", "--json", "number"]);
   if (JSON.parse(open).length === 0) run("gh", ["pr", "create", "--base", BASE, "--fill"]);
 
-  run("gh", ["pr", "merge", branch, "--auto", "--merge", "--delete-branch"]);
+  run("gh", ["pr", "merge", branch, "--auto", "--squash", "--delete-branch"]);
   console.log(`ship: ${branch} se fusionará en ${BASE} cuando CI pase.`);
 } catch (error) {
   stop(`ha fallado un paso y me detengo. ${error.message.split("\n")[0]}`);
