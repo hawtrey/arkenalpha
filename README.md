@@ -40,8 +40,11 @@ Hoy el repositorio contiene la **web** y las **cuentas de usuario**, publicadas 
 [arkenalpha.ivamba1998.workers.dev](https://arkenalpha.ivamba1998.workers.dev) (Cloudflare) sobre una base
 de datos Supabase en producción, con seguridad por filas, pruebas y copias de seguridad.
 
-- **Portada:** globo de mercados, vista previa de la app, flujo de uso y preguntas frecuentes.
-- **Acceso:** registro propio en `/registro` con correo, Google o GitHub; páginas de términos y privacidad (borrador).
+- **Portada:** el S&P 500 real del último año (se actualiza en cada despliegue), vista previa de la app,
+  flujo de uso, conexión con tu IA y preguntas frecuentes. La descarga para Windows aparece sola al publicar
+  una versión.
+- **Acceso:** páginas propias `/entrar` y `/registro` con correo (contraseña o enlace), Google o GitHub;
+  términos y privacidad (borrador).
 - **Panel** (`/panel`, solo con sesión): resumen, mercado, economía, tesis, descargas y cuenta, con ⌘K y datos de ejemplo.
 
 El resto del producto descrito arriba, la app de escritorio, está en desarrollo.
@@ -70,7 +73,8 @@ supabase/        base de datos, seguridad y pruebas
 
 ## Aviso
 
-ArkenAlpha es una herramienta de análisis, no asesoramiento financiero.
+ArkenAlpha es una herramienta de análisis, no asesoramiento financiero. Datos del S&P 500: S&P Dow Jones
+Indices, vía [FRED](https://fred.stlouisfed.org/series/SP500).
 
 ## Licencia
 
