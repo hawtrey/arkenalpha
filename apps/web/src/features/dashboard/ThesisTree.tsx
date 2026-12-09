@@ -1,4 +1,4 @@
-import { motion, useReducedMotion } from "motion/react";
+import { m, useReducedMotion } from "motion/react";
 import { useState } from "react";
 import { formatPercent, toneClass } from "./format";
 import { Section } from "./Section";
@@ -41,7 +41,7 @@ function Branch({ thesis, index, dim }: { thesis: Thesis; index: number; dim: bo
   const open = thesis.closed === undefined;
   return (
     <g style={{ opacity: dim ? 0.18 : 1, transition: "opacity 200ms" }}>
-      <motion.path
+      <m.path
         d={branchPath(thesis)}
         fill="none"
         stroke={thesis.color}
@@ -53,7 +53,7 @@ function Branch({ thesis, index, dim }: { thesis: Thesis; index: number; dim: bo
         transition={{ duration: 1.1, delay, ease: "easeOut" }}
         style={{ filter: `drop-shadow(0 0 5px ${thesis.color}88)` }}
       />
-      <motion.text
+      <m.text
         x={open ? X_TODAY + 16 : monthX(thesis.opened)}
         y={open ? y + 4 : TRUNK + 24}
         textAnchor="start"
@@ -64,7 +64,7 @@ function Branch({ thesis, index, dim }: { thesis: Thesis; index: number; dim: bo
         transition={{ delay: delay + 1, duration: 0.4 }}
       >
         {open ? `${thesis.name}  ${formatPercent(thesis.gain)}` : `${thesis.name} · cerrada`}
-      </motion.text>
+      </m.text>
     </g>
   );
 }
@@ -137,7 +137,7 @@ export function ThesisTree({ theses }: { theses: readonly Thesis[] }) {
         <text x={X_TODAY} y={10} textAnchor="middle" fill="#d5dcff" fontSize={11}>
           hoy
         </text>
-        <motion.path
+        <m.path
           d={`M ${X_START} ${TRUNK} L ${X_TODAY} ${TRUNK}`}
           stroke="#d5dcff"
           strokeOpacity={0.55}

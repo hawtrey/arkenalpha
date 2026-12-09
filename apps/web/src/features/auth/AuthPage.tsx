@@ -1,4 +1,4 @@
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, m } from "motion/react";
 import { type MouseEvent, useState } from "react";
 import { MarketChart } from "@/components/market/MarketChart";
 import { Button } from "@/components/ui/button";
@@ -196,7 +196,7 @@ export function AuthPage({ entry, links, onNavigate, onPasswordSaved }: Props) {
     <div className="flex min-h-dvh flex-col bg-night lg:flex-row">
       <MarketPane home={links.home} />
       <main className="flex flex-1 items-center justify-center bg-surface px-6 py-12 lg:max-w-[30rem] lg:border-l lg:border-line lg:px-14">
-        <motion.div
+        <m.div
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, ease: EASE_OUT }}
@@ -211,13 +211,13 @@ export function AuthPage({ entry, links, onNavigate, onPasswordSaved }: Props) {
               </p>
             ) : (
               <AnimatePresence mode="wait" initial={false}>
-                <motion.div key={view} {...VIEW_MOTION}>
+                <m.div key={view} {...VIEW_MOTION}>
                   {view === "options" ? (
                     <Options entry={entry} onView={setView} />
                   ) : (
                     <FormView view={view} entry={entry} onView={setView} onDone={handleDone} />
                   )}
-                </motion.div>
+                </m.div>
               </AnimatePresence>
             )}
           </div>
@@ -227,7 +227,7 @@ export function AuthPage({ entry, links, onNavigate, onPasswordSaved }: Props) {
               <LegalNote links={links} />
             </>
           )}
-        </motion.div>
+        </m.div>
       </main>
     </div>
   );

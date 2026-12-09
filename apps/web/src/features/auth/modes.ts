@@ -1,4 +1,4 @@
-import { supabase } from "@/lib/supabase";
+import { loadSupabase } from "@/lib/supabase";
 
 export type AuthMode = "sign-in" | "sign-up" | "magic-link" | "recover" | "new-password";
 
@@ -18,33 +18,30 @@ interface ModeConfig {
   submit: (values: Credentials) => Promise<{ error: { code?: string } | null }>;
 }
 
-function client() {
-  if (!supabase) throw new Error("Supabase no está configurado");
-  return supabase.auth;
-}
+const client = async () => (await loadSupabase()).auth;
 
 export const MODES: Record<AuthMode, ModeConfig> = {
   "sign-in": {
     title: "Entrar",
     action: "Iniciar sesión",
     fields: ["email", "password"],
-    submit: (values) => client().signInWithPassword(values),
+    submit: async (values) => (await client()).signInWithPassword(values),
   },
   "sign-up": {
     title: "Crea tu cuenta",
     action: "Crear cuenta",
     fields: ["email", "password"],
     done: "Revisa tu correo para confirmar la cuenta.",
-    submit: (values) =>
-      client().signUp({ ...values, options: { emailRedirectTo: window.location.origin } }),
+    submit: async (values) =>
+      (await client()).signUp({ ...values, options: { emailRedirectTo: window.location.origin } }),
   },
   "magic-link": {
     title: "Enlace de acceso",
     action: "Enviar enlace",
     fields: ["email"],
     done: "Si puedes entrar con ese correo, recibirás un enlace.",
-    submit: ({ email }) =>
-      client().signInWithOtp({
+    submit: async ({ email }) =>
+      (await client()).signInWithOtp({
         email,
         options: { emailRedirectTo: window.location.origin, shouldCreateUser: false },
       }),
@@ -54,17 +51,20 @@ export const MODES: Record<AuthMode, ModeConfig> = {
     action: "Enviar enlace",
     fields: ["email"],
     done: "Si el correo tiene cuenta, recibirás un enlace.",
-    submit: ({ email }) =>
-      client().resetPasswordForEmail(email, { redirectTo: window.location.origin }),
+    submit: async ({ email }) =>
+      (await client()).resetPasswordForEmail(email, { redirectTo: window.location.origin }),
   },
   "new-password": {
     title: "Nueva contraseña",
     action: "Guardar",
     fields: ["password"],
-    submit: ({ password }) => client().updateUser({ password }),
+    submit: async ({ password }) => (await client()).updateUser({ password }),
   },
 };
 
-export function signInWithProvider(provider: OAuthProvider) {
-  return client().signInWithOAuth({ provider, options: { redirectTo: window.location.origin } });
+export async function signInWithProvider(provider: OAuthProvider) {
+  return (await client()).signInWithOAuth({
+    provider,
+    options: { redirectTo: window.location.origin },
+  });
 }

@@ -1,4 +1,4 @@
-import { motion } from "motion/react";
+import { m } from "motion/react";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { MarketGlobe } from "./MarketGlobe";
@@ -42,7 +42,7 @@ function DecisionRow() {
       <span className="pt-0.5 font-mono text-sm tabular-nums text-dim">14:06</span>
       <div className="min-h-9">
         {closed ? (
-          <motion.p
+          <m.p
             key={decision}
             initial={{ opacity: 0, y: 4 }}
             animate={{ opacity: 1, y: 0 }}
@@ -51,7 +51,7 @@ function DecisionRow() {
             {decision === "aprobada"
               ? "Aprobada. La orden está en camino."
               : "Rechazada. La tesis sigue abierta."}
-          </motion.p>
+          </m.p>
         ) : (
           <div className="flex gap-2">
             <Button size="sm" onClick={() => setDecision("aprobada")}>

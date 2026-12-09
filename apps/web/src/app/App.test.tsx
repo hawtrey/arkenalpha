@@ -1,10 +1,14 @@
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
 import { expect, test, vi } from "vitest";
 import { DOWNLOAD_URL } from "@/lib/brand";
 import App from "./App";
 
 // Sin Supabase configurado, la web debe seguir funcionando.
-vi.mock("@/lib/supabase", () => ({ supabase: null }));
+vi.mock("@/lib/supabase", () => ({
+  supabaseConfigured: false,
+  SESSION_KEY: "",
+  loadSupabase: () => Promise.reject(new Error("Supabase no está configurado")),
+}));
 
 test("la portada muestra el titular, la marca y el pie", () => {
   render(<App />);
@@ -28,4 +32,10 @@ test("los botones sin función aún están desactivados y anunciados", () => {
   }
   expect(screen.getAllByText(/Próximamente/).length).toBeGreaterThan(0);
   expect(screen.getByRole<HTMLButtonElement>("button", { name: "Aprobar" }).disabled).toBe(false);
+});
+
+test("aprobar la orden de ejemplo anima la respuesta con LazyMotion", async () => {
+  render(<App />);
+  fireEvent.click(screen.getByRole("button", { name: "Aprobar" }));
+  expect(await screen.findByText("Aprobada. La orden está en camino.")).toBeTruthy();
 });

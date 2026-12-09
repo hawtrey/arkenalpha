@@ -1,4 +1,4 @@
-import { MotionConfig } from "motion/react";
+import { LazyMotion, MotionConfig } from "motion/react";
 import { lazy, Suspense, useEffect } from "react";
 import { Toaster, toast } from "sonner";
 import { AccountButton } from "@/features/auth/AccountButton";
@@ -16,6 +16,7 @@ import { SiteHeader } from "@/features/landing/SiteHeader";
 import { ROUTES, usePath } from "./route";
 
 const loadDashboard = () => import("@/features/dashboard/Dashboard");
+const loadMotion = () => import("@/lib/motion-features").then((mod) => mod.default);
 const loadAuth = () => import("@/features/auth/AuthPage");
 const Dashboard = lazy(() => loadDashboard().then((m) => ({ default: m.Dashboard })));
 const AuthPage = lazy(() => loadAuth().then((m) => ({ default: m.AuthPage })));
@@ -58,7 +59,7 @@ function Pages() {
 
   useEffect(() => {
     if (recovering && path !== ROUTES.signIn) navigate(ROUTES.signIn, true);
-    else if (onAuthPage && signedIn && !recovering) navigate(ROUTES.dashboard, true);
+    else if (onAuthPage && auth.ready && signedIn && !recovering) navigate(ROUTES.dashboard, true);
     if (inPanel && auth.ready && !signedIn) navigate(ROUTES.home, true);
   }, [path, inPanel, onAuthPage, signedIn, recovering, auth.ready, navigate]);
 
@@ -144,10 +145,12 @@ const TOAST_STYLE = {
 export default function App() {
   return (
     <MotionConfig reducedMotion="user">
-      <Suspense fallback={null}>
-        <Pages />
-      </Suspense>
-      <Toaster theme="dark" style={TOAST_STYLE} />
+      <LazyMotion features={loadMotion} strict>
+        <Suspense fallback={null}>
+          <Pages />
+        </Suspense>
+        <Toaster theme="dark" style={TOAST_STYLE} />
+      </LazyMotion>
     </MotionConfig>
   );
 }

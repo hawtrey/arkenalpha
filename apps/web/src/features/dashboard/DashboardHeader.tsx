@@ -1,4 +1,4 @@
-import { motion } from "motion/react";
+import { domMax, LazyMotion, m } from "motion/react";
 import type { MouseEvent } from "react";
 import { Button } from "@/components/ui/button";
 import { TABS, type Tab } from "./tabs";
@@ -31,33 +31,36 @@ export function DashboardHeader({
           <img src="/favicon.svg" alt="" className="size-8" />
           <span className="hidden sm:inline">ArkenAlpha</span>
         </a>
-        <nav aria-label="Panel" className="-mb-px flex flex-1 gap-1 overflow-x-auto">
-          {TABS.map((tab) => {
-            const current = tab.id === active.id;
-            return (
-              <a
-                key={tab.id}
-                href={tab.path}
-                aria-current={current ? "page" : undefined}
-                onClick={(e) => {
-                  if (!isPlainClick(e)) return;
-                  e.preventDefault();
-                  onNavigate(tab.path);
-                }}
-                className={`relative shrink-0 px-3 py-4 text-sm transition-colors ${current ? "text-white" : "text-dim hover:text-ink"}`}
-              >
-                {tab.label}
-                {current && (
-                  <motion.span
-                    layoutId="tab-underline"
-                    className="absolute inset-x-3 bottom-0 h-0.5 rounded-full bg-b-blue"
-                    transition={{ type: "spring", stiffness: 500, damping: 40 }}
-                  />
-                )}
-              </a>
-            );
-          })}
-        </nav>
+        {/* La línea que se desliza entre pestañas necesita las animaciones de diseño (domMax). */}
+        <LazyMotion features={domMax}>
+          <nav aria-label="Panel" className="-mb-px flex flex-1 gap-1 overflow-x-auto">
+            {TABS.map((tab) => {
+              const current = tab.id === active.id;
+              return (
+                <a
+                  key={tab.id}
+                  href={tab.path}
+                  aria-current={current ? "page" : undefined}
+                  onClick={(e) => {
+                    if (!isPlainClick(e)) return;
+                    e.preventDefault();
+                    onNavigate(tab.path);
+                  }}
+                  className={`relative shrink-0 px-3 py-4 text-sm transition-colors ${current ? "text-white" : "text-dim hover:text-ink"}`}
+                >
+                  {tab.label}
+                  {current && (
+                    <m.span
+                      layoutId="tab-underline"
+                      className="absolute inset-x-3 bottom-0 h-0.5 rounded-full bg-b-blue"
+                      transition={{ type: "spring", stiffness: 500, damping: 40 }}
+                    />
+                  )}
+                </a>
+              );
+            })}
+          </nav>
+        </LazyMotion>
         <div className="flex shrink-0 items-center gap-3">
           <button
             type="button"

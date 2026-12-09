@@ -13,12 +13,16 @@ const auth = vi.hoisted(() => ({
   resetPasswordForEmail: vi.fn(),
   updateUser: vi.fn(),
 }));
-vi.mock("@/lib/supabase", () => ({ supabase: { auth } }));
+const loadSupabase = vi.hoisted(() => vi.fn());
+const SESSION_KEY = "sb-test-auth-token";
+vi.mock("@/lib/supabase", () => ({ supabaseConfigured: true, SESSION_KEY, loadSupabase }));
 
 const { default: App } = await import("./App");
 
 beforeEach(() => {
   vi.resetAllMocks();
+  localStorage.clear();
+  loadSupabase.mockResolvedValue({ auth });
   auth.getSession.mockResolvedValue({ data: { session: null } });
   auth.onAuthStateChange.mockReturnValue({ data: { subscription: { unsubscribe: vi.fn() } } });
   window.history.replaceState(null, "", "/");
@@ -78,7 +82,7 @@ test("con sesión se ve el correo y se puede salir", async () => {
   render(<App />);
   await screen.findByText("ana@example.test");
   fireEvent.click(screen.getByRole("button", { name: "Salir" }));
-  expect(auth.signOut).toHaveBeenCalled();
+  await waitFor(() => expect(auth.signOut).toHaveBeenCalled());
 });
 
 test("un campo vacío muestra un aviso propio y no llama a Supabase", async () => {
@@ -189,4 +193,18 @@ test("entrar con enlace envía el correo sin crear cuentas nuevas", async () => 
     email: "ana@example.test",
     options: { emailRedirectTo: window.location.origin, shouldCreateUser: false },
   });
+});
+
+test("la portada se pinta antes de descargar Supabase", async () => {
+  render(<App />);
+  expect(screen.getByRole("heading", { level: 1 })).toBeTruthy();
+  expect(loadSupabase).not.toHaveBeenCalled();
+  await waitFor(() => expect(loadSupabase).toHaveBeenCalled());
+});
+
+test("con sesión guardada, el correo se ve sin esperar a Supabase", () => {
+  localStorage.setItem(SESSION_KEY, JSON.stringify({ user: { email: "ana@example.test" } }));
+  loadSupabase.mockReturnValue(new Promise(() => {}));
+  render(<App />);
+  expect(screen.getByText("ana@example.test")).toBeTruthy();
 });
