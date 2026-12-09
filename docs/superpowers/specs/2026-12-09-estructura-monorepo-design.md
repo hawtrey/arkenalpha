@@ -27,11 +27,11 @@ Las normas deben comprobarse solas, no depender de acordarse.
 
 ## Alternativas
 
-| Opción | A cambio | Resultado |
-|---|---|---|
-| A. Básico: un linter y normas escritas | Nada impide saltarse las normas | Descartada |
-| B. Automatizado sobre la estructura actual | Habría que mover la web al añadir otra aplicación | Descartada |
-| C. Monorepo con comprobaciones | Más configuración | **Elegida**: se pidió lo más profesional |
+| Opción                                     | A cambio                                          | Resultado                                |
+| ------------------------------------------ | ------------------------------------------------- | ---------------------------------------- |
+| A. Básico: un linter y normas escritas     | Nada impide saltarse las normas                   | Descartada                               |
+| B. Automatizado sobre la estructura actual | Habría que mover la web al añadir otra aplicación | Descartada                               |
+| C. Monorepo con comprobaciones             | Más configuración                                 | **Elegida**: se pidió lo más profesional |
 
 ## Estructura final
 
@@ -102,20 +102,20 @@ Cada cambio va en una rama y entra en `main` con un pull request en verde.
 
 ## Herramientas
 
-| Trabajo | Herramienta |
-|---|---|
-| Espacios de trabajo | pnpm workspaces |
-| Ejecutar tareas con caché | Turborepo |
-| Formato y lint | Biome (sustituye a oxlint) |
-| Tipos | `tsc` |
-| Pruebas | Vitest, con una prueba de que la portada se renderiza |
-| Ficheros y dependencias sin usar | Knip |
-| Límites entre partes del código | dependency-cruiser |
-| Crear aplicaciones y paquetes | `turbo gen` |
-| Comprobaciones antes de commit | Lefthook |
-| Formato de mensajes de commit | commitlint (`<type>: <descripción>`) |
-| Comprobaciones en GitHub | GitHub Actions |
-| Actualizar dependencias | Dependabot, semanal y agrupado |
+| Trabajo                          | Herramienta                                           |
+| -------------------------------- | ----------------------------------------------------- |
+| Espacios de trabajo              | pnpm workspaces                                       |
+| Ejecutar tareas con caché        | Turborepo                                             |
+| Formato y lint                   | Biome (sustituye a oxlint)                            |
+| Tipos                            | `tsc`                                                 |
+| Pruebas                          | Vitest, con una prueba de que la portada se renderiza |
+| Ficheros y dependencias sin usar | Knip                                                  |
+| Límites entre partes del código  | dependency-cruiser                                    |
+| Crear aplicaciones y paquetes    | `turbo gen`                                           |
+| Comprobaciones antes de commit   | Lefthook                                              |
+| Formato de mensajes de commit    | commitlint (`<type>: <descripción>`)                  |
+| Comprobaciones en GitHub         | GitHub Actions                                        |
+| Actualizar dependencias          | Dependabot, semanal y agrupado                        |
 
 ## Comandos
 

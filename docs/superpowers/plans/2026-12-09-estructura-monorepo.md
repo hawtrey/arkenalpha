@@ -33,12 +33,14 @@
 ### Task 1: Monorepo y movimiento de ficheros
 
 **Files:**
+
 - Move: `web/` → `apps/web/`; `design/logo.{svg,png}` → `assets/brand/`
 - Create: `package.json`, `pnpm-workspace.yaml`, `turbo.json`, `.gitattributes`, `.nvmrc`
 - Modify: `README.md` (ruta del logo), `.gitignore` (añadir `.turbo/`)
 - Delete: `ruff.toml`; en `.vscode/extensions.json`, quitar `charliermarsh.ruff` y `ms-python.python`
 
 **Interfaces:**
+
 - Produces: paquete `arkenalpha-web` en `apps/web`; scripts de raíz `dev`, `build`, `test`, `typecheck` que delegan en `turbo run <tarea>`.
 
 - [ ] **Step 1:** `git switch -c refactor/monorepo`
@@ -51,10 +53,12 @@
 ### Task 2: Biome como única herramienta de formato y lint
 
 **Files:**
+
 - Modify: `biome.json`, `package.json`, `apps/web/package.json`
 - Delete: `apps/web/.oxlintrc.json`
 
 **Interfaces:**
+
 - Produces: script raíz `lint` = `biome check .`
 
 - [ ] **Step 1:** `pnpm add -Dw @biomejs/biome`; `pnpm --filter arkenalpha-web remove oxlint`; quitar el script `lint` de la web.
@@ -65,12 +69,14 @@
 ### Task 3: Organización por funcionalidades, pruebas y límites
 
 **Files:**
+
 - Move: `apps/web/src/components/landing/*` → `apps/web/src/features/landing/`; `src/App.tsx`, `src/main.tsx` → `src/app/`
 - Modify: `apps/web/index.html` (script a `/src/app/main.tsx`), `apps/web/vite.config.ts`, imports
 - Create: `apps/web/src/app/App.test.tsx`, `.dependency-cruiser.cjs`, `knip.json`
 - Delete: `apps/web/src/components/motion.tsx` (sin ningún import)
 
 **Interfaces:**
+
 - Produces: scripts raíz `test`, `boundaries` = `depcruise apps --config .dependency-cruiser.cjs`, `knip`, y `check` = `biome check . && turbo run typecheck test build && pnpm boundaries && pnpm knip`.
 
 - [ ] **Step 1: prueba antes de mover**
@@ -98,10 +104,12 @@ test("la portada muestra el titular, la marca y el pie", () => {
 ### Task 4: Comprobaciones en cada commit y en GitHub
 
 **Files:**
+
 - Create: `lefthook.yml`, `commitlint.config.js`, `.github/workflows/ci.yml`, `.github/dependabot.yml`, `.github/pull_request_template.md`
 - Modify: `package.json`
 
 **Interfaces:**
+
 - Consumes: `pnpm check` (Task 3).
 
 - [ ] **Step 1:** `pnpm add -Dw lefthook @commitlint/cli @commitlint/config-conventional`; `prepare: "lefthook install"`. Si pnpm bloquea el script de instalación de lefthook, permitirlo en `pnpm-workspace.yaml`.
@@ -114,6 +122,7 @@ test("la portada muestra el titular, la marca y el pie", () => {
 ### Task 5: Generador, documentación y entrega
 
 **Files:**
+
 - Create: `turbo/generators/config.ts`, `turbo/generators/templates/`, `CLAUDE.md`, `CONTRIBUTING.md`, `docs/arquitectura.md`, `docs/decisiones/0001-monorepo.md`
 - Modify: `README.md`, `package.json` (`gen: "turbo gen"`), `.vscode/extensions.json`
 

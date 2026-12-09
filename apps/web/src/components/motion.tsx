@@ -28,7 +28,6 @@ export function Stagger({ children }: { children: ReactNode[] }) {
     >
       {children.map((child, i) => (
         <motion.div
-          // biome-ignore lint/suspicious/noArrayIndexKey: lista fija
           key={i}
           variants={{ hidden: { opacity: 0, y: 20 }, show: { opacity: 1, y: 0 } }}
           transition={{ duration: 0.72, ease: EASE }}
@@ -88,7 +87,6 @@ export function Marquee({ items }: { items: string[] }) {
         transition={{ duration: 24, ease: "linear", repeat: Number.POSITIVE_INFINITY }}
       >
         {[...items, ...items].map((item, i) => (
-          // biome-ignore lint/suspicious/noArrayIndexKey: lista duplicada a propósito
           <span key={i}>{item}</span>
         ))}
       </motion.div>
