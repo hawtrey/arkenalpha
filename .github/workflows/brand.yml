@@ -1,0 +1,48 @@
+name: Banner
+
+# Al publicar una versión, rehace el banner del README con el S&P 500 real y abre un PR con él.
+# No se ejecuta mientras la facturación de GitHub bloquee Actions. Abrir el PR requiere activar
+# «Allow GitHub Actions to create and approve pull requests» en Settings → Actions.
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: banner
+  cancel-in-progress: true
+
+jobs:
+  banner:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm brand
+      - name: Abrir un PR si el banner ha cambiado
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE: ${{ github.event.release.tag_name || 'a mano' }}
+        run: |
+          git diff --quiet -- assets/brand && exit 0
+          branch="chore/banner-$(date -u +%Y-%m-%d)"
+          git switch -c "$branch"
+          git -c user.name="github-actions[bot]" \
+            -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -m "chore: banner con el s&p 500 al último cierre" -- assets/brand
+          git push --force -u origin "$branch"
+          gh pr view "$branch" > /dev/null 2>&1 || gh pr create --base main --head "$branch" \
+            --title "chore: banner con el s&p 500 al último cierre" \
+            --body "Generado con \`pnpm brand\` ($RELEASE)."

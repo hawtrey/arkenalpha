@@ -508,6 +508,18 @@
           "max_frequency": "1m0s",
           "otp_length": 8
         },
+        "external": {
+          "google": {
+            "enabled": true,
+            "client_id": "env(SUPABASE_AUTH_EXTERNAL_GOOGLE_CLIENT_ID)",
+            "secret": "env(SUPABASE_AUTH_EXTERNAL_GOOGLE_SECRET)"
+          },
+          "github": {
+            "enabled": true,
+            "client_id": "env(SUPABASE_AUTH_EXTERNAL_GITHUB_CLIENT_ID)",
+            "secret": "env(SUPABASE_AUTH_EXTERNAL_GITHUB_SECRET)"
+          }
+        },
         "mfa": { "totp": { "enroll_enabled": true, "verify_enabled": true } },
         "sms": { "enable_confirmations": true }
       }

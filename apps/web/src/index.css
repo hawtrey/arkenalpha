@@ -8,9 +8,9 @@
 
 /* Paleta del fondo de escritorio de Ivan: noche azulada y ramas de colores. */
 @theme {
-  --color-night: #0b0f1e;
-  --color-surface: #10152a;
-  --color-line: #1b2340;
+  --color-night: #05070d;
+  --color-surface: #0a0e1b;
+  --color-line: #141a2e;
   --color-ink: #d5dcff;
   --color-dim: #7f89b8;
   --color-b-blue: #7aa2f7;
@@ -65,23 +65,23 @@
 }
 
 :root {
-  --background: #0b0f1e;
+  --background: #05070d;
   --foreground: #d5dcff;
-  --card: #10152a;
+  --card: #0a0e1b;
   --card-foreground: #d5dcff;
-  --popover: #10152a;
+  --popover: #0a0e1b;
   --popover-foreground: #d5dcff;
   --primary: #7aa2f7;
-  --primary-foreground: #0b0f1e;
-  --secondary: #1b2340;
+  --primary-foreground: #05070d;
+  --secondary: #141a2e;
   --secondary-foreground: #d5dcff;
-  --muted: #10152a;
+  --muted: #0a0e1b;
   --muted-foreground: #7f89b8;
-  --accent: #1b2340;
+  --accent: #141a2e;
   --accent-foreground: #d5dcff;
   --destructive: #f7768e;
-  --border: #1b2340;
-  --input: #1b2340;
+  --border: #141a2e;
+  --input: #141a2e;
   --ring: #7aa2f7;
   --chart-1: #7aa2f7;
   --chart-2: #bb9af7;
@@ -89,13 +89,13 @@
   --chart-4: #e0af68;
   --chart-5: #9ece6a;
   --radius: 0.5rem;
-  --sidebar: #0b0f1e;
+  --sidebar: #05070d;
   --sidebar-foreground: #d5dcff;
   --sidebar-primary: #7aa2f7;
-  --sidebar-primary-foreground: #0b0f1e;
-  --sidebar-accent: #1b2340;
+  --sidebar-primary-foreground: #05070d;
+  --sidebar-accent: #141a2e;
   --sidebar-accent-foreground: #d5dcff;
-  --sidebar-border: #1b2340;
+  --sidebar-border: #141a2e;
   --sidebar-ring: #7aa2f7;
 }
 
@@ -106,9 +106,19 @@
   html {
     @apply font-sans;
     color-scheme: dark;
+    /* Los enlaces a secciones no quedan bajo la cabecera fija. */
+    scroll-padding-top: 5rem;
   }
   body {
     @apply bg-background text-foreground antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
   }
 }
 
@@ -119,6 +129,61 @@
     /* biome-ignore lint/complexity/noImportantStyles: reduced motion debe ganar siempre */
     animation-duration: 0.01ms !important;
     /* biome-ignore lint/complexity/noImportantStyles: reduced motion debe ganar siempre */
+    animation-iteration-count: 1 !important;
+    /* biome-ignore lint/complexity/noImportantStyles: reduced motion debe ganar siempre */
     transition-duration: 0.01ms !important;
+  }
+}
+
+/* Etiquetas del globo: se anclan a cada marcador y solo se ven si el navegador soporta anchor positioning. */
+.globe-label {
+  display: none;
+}
+@supports (anchor-name: --a) {
+  .globe-label {
+    display: block;
+    position: absolute;
+    position-anchor: var(--anchor);
+    bottom: anchor(top);
+    left: anchor(center);
+    translate: -50% -8px;
+    opacity: var(--visible, 0);
+    filter: blur(calc((1 - var(--visible, 0)) * 6px));
+    transition:
+      opacity 0.3s,
+      filter 0.3s;
+    pointer-events: none;
+  }
+}
+
+/* Haz de luz que recorre el flujo de "Cómo funciona". */
+@keyframes beam-run {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(500%);
+  }
+}
+.beam {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 20%;
+  background: linear-gradient(90deg, transparent, #7aa2f7, #bb9af7, #e0af68, transparent);
+  animation: beam-run 5s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .beam {
+    display: none;
+  }
+}
+
+@supports (anchor-name: --a) {
+  .globe-label[data-below] {
+    bottom: auto;
+    top: anchor(bottom);
+    translate: -50% 8px;
   }
 }
