@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/brand/banner.svg" alt="ArkenAlpha: cada tesis es una rama" width="100%">
+  <img src="assets/brand/banner.svg" alt="ArkenAlpha. Invierte con tesis, no con impulsos. Gráfico de un índice de ejemplo." width="100%">
 </p>
 
 <p align="center">
@@ -10,29 +10,14 @@
   <img alt="Licencia propietaria" src="https://img.shields.io/badge/licencia-propietaria-1b2340?style=flat-square">
 </p>
 
-## La idea
+## Cómo funciona
 
-Una cartera es un conjunto de opiniones que cambian. ArkenAlpha trata cada una como una rama:
-nace, se revisa, recibe avisos y termina en una decisión.
+Apunta por qué compras cada posición. ArkenAlpha vigila precios, noticias y resultados mientras no miras
+y te propone el siguiente paso. Tú apruebas cada orden. Funciona con tu cuenta de ChatGPT o Claude, o con créditos.
 
-|               |                                                   |
-| ------------- | ------------------------------------------------- |
-| **Recuerda**  | Guarda lo que piensas de cada posición y por qué. |
-| **Vigila**    | Sigue el mercado mientras no estás.               |
-| **Propone**   | Sugiere el siguiente paso.                        |
-| **No decide** | Tú apruebas cada orden.                           |
-
-```mermaid
-gitGraph
-  commit id: "cartera"
-  branch tesis-nvda
-  commit id: "tesis"
-  commit id: "revisada"
-  checkout main
-  merge tesis-nvda
-  branch riesgo
-  commit id: "reducir 20 %: espera tu OK"
-```
+<p align="center">
+  <img src="assets/brand/como-funciona.svg" alt="Del primer apunte a tu aprobación: apunta la tesis, ArkenAlpha vigila por ti, te avisa y propone el siguiente paso, y tú decides. Ninguna orden sale sin tu aprobación." width="100%">
+</p>
 
 ## Estado
 
