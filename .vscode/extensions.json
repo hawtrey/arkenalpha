@@ -3,6 +3,8 @@
     "biomejs.biome",
     "bradlc.vscode-tailwindcss",
     "usernamehw.errorlens",
-    "editorconfig.editorconfig"
-  ]
+    "editorconfig.editorconfig",
+    "vitest.explorer"
+  ],
+  "unwantedRecommendations": ["esbenp.prettier-vscode", "dbaeumer.vscode-eslint"]
 }
