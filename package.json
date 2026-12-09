@@ -12,10 +12,13 @@
     "build": "turbo run build",
     "test": "turbo run test",
     "typecheck": "turbo run typecheck",
-    "lint": "biome check ."
+    "lint": "biome check .",
+    "knip": "knip",
+    "check": "biome check --error-on-warnings . && turbo run typecheck test build && knip"
   },
   "devDependencies": {
     "@biomejs/biome": "^2.6.10",
+    "knip": "^6.53.0",
     "turbo": "^2.11.14"
   }
 }

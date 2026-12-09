@@ -22,6 +22,9 @@
       },
       "style": {
         "useComponentExportOnlyModules": "warn"
+      },
+      "suspicious": {
+        "noImportCycles": "error"
       }
     }
   },
@@ -44,6 +47,57 @@
         "rules": {
           "style": {
             "useComponentExportOnlyModules": "off"
+          }
+        }
+      }
+    },
+    {
+      "includes": ["**/src/features/**"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": ["@/features/**", "../../**"],
+                    "message": "Una funcionalidad no importa de otra: dentro de la tuya usa rutas ./ (sin subir con ../) y baja lo común a components o lib."
+                  },
+                  {
+                    "group": ["@/app/**"],
+                    "message": "features no importa de app."
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": ["**/src/components/**", "**/src/lib/**"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": [
+                      "@/features/**",
+                      "@/app/**",
+                      "../features/**",
+                      "../app/**",
+                      "../../features/**",
+                      "../../app/**"
+                    ],
+                    "message": "components y lib no importan de capas superiores."
+                  }
+                ]
+              }
+            }
           }
         }
       }
