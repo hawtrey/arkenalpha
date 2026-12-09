@@ -27,6 +27,9 @@ pnpm e2e          # cuentas de extremo a extremo
 4. Aplicar: `pnpm supabase db push --remote` y confirmar.
 5. `pnpm supabase db advisors --remote`: no debe haber avisos de seguridad.
 
+Estado verificado el 2026-12-09: 4 migraciones aplicadas, analizador remoto sin avisos, conexiones a la
+base con SSL obligatorio y todas las tablas cerradas para usuarios anónimos.
+
 `config push` solo envía lo declarado en `supabase/config.jsonc`. Los valores propios de
 producción viven en `remotes.production`; lo demás es configuración de desarrollo.
 
