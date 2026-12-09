@@ -34,6 +34,7 @@ export function ConnectAI() {
       <h2 className="max-w-lg text-3xl font-semibold tracking-tight text-white sm:text-4xl">
         Usa la IA que ya tienes
       </h2>
+      <p className="mt-4 text-sm text-dim">Próximamente.</p>
       <ul className="mt-12 divide-y divide-line border-y border-line">
         {OPTIONS.map((o) => (
           <li
@@ -49,7 +50,9 @@ export function ConnectAI() {
               <h3 className="text-lg font-medium text-white">{o.name}</h3>
             </div>
             <p className="max-w-md leading-relaxed text-dim">{o.detail}</p>
-            <Button variant="outline">{o.action}</Button>
+            <Button variant="outline" disabled>
+              {o.action}
+            </Button>
           </li>
         ))}
       </ul>

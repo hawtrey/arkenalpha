@@ -13,13 +13,15 @@ export function Hero() {
           el siguiente paso. Tú apruebas cada orden.
         </p>
         <div className="mt-9 flex flex-wrap gap-3">
-          <Button size="lg">Crear cuenta</Button>
-          <Button size="lg" variant="outline">
+          <Button size="lg" disabled>
+            Crear cuenta
+          </Button>
+          <Button size="lg" variant="outline" disabled>
             Descargar para Windows
           </Button>
         </div>
         <p className="mt-5 text-sm text-dim">
-          Funciona con tu cuenta de ChatGPT o de Claude, o con créditos.
+          Próximamente. Funcionará con tu cuenta de ChatGPT o de Claude, o con créditos.
         </p>
       </div>
       <div className="lg:-mr-16">

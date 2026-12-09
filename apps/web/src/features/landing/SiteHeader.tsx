@@ -26,7 +26,7 @@ export function SiteHeader() {
             {l.label}
           </a>
         ))}
-        <Button variant="outline" size="sm">
+        <Button variant="outline" size="sm" disabled title="Próximamente">
           Entrar
         </Button>
       </nav>
