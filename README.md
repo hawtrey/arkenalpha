@@ -36,8 +36,10 @@ gitGraph
 
 ## Estado
 
-Hoy el repositorio contiene la **web de presentación** y las **cuentas de usuario** sobre
-Supabase, probadas en local. El resto del producto descrito arriba está en desarrollo.
+Hoy el repositorio contiene la **web de presentación** y las **cuentas de usuario**, publicadas en
+[arkenalpha.ivamba1998.workers.dev](https://arkenalpha.ivamba1998.workers.dev) (Cloudflare) sobre una base
+de datos Supabase en producción, con seguridad por filas, pruebas y copias de seguridad. El resto del
+producto descrito arriba está en desarrollo.
 
 ## Empezar
 

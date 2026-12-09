@@ -80,15 +80,15 @@ psql "postgresql://postgres:postgres@127.0.0.1:54322/postgres" -f <fecha>-datos.
 
 ## Antes de abrir al público
 
-| Tema           | Acción                                                                  |
-| -------------- | ----------------------------------------------------------------------- |
-| Disponibilidad | Plan de pago para evitar pausas y tener copias gestionadas              |
-| Correo         | Servidor SMTP propio y plantillas en español                            |
-| Abuso          | CAPTCHA en el registro y límites de intentos                            |
-| Contraseñas    | Activar la protección contra contraseñas filtradas si el plan la ofrece |
-| Dirección      | `site_url` y redirecciones al dominio real en `remotes.production`      |
-| Vigilancia     | Sentry en la web y una comprobación externa de disponibilidad           |
-| Legal          | Política de privacidad, baja de cuenta y RGPD                           |
+| Tema           | Acción                                                                                                                                                                                          |
+| -------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Disponibilidad | Plan de pago para evitar pausas y tener copias gestionadas                                                                                                                                      |
+| Correo         | SMTP propio y dominio verificado; después declarar las plantillas de `supabase/templates/` en `remotes.production.auth.email.template` (el plan gratuito con el correo por defecto las rechaza) |
+| Abuso          | CAPTCHA en el registro y límites de intentos                                                                                                                                                    |
+| Contraseñas    | Activar la protección contra contraseñas filtradas si el plan la ofrece                                                                                                                         |
+| Dirección      | Hecho con la URL de `workers.dev`; cambiarla al comprar un dominio propio                                                                                                                       |
+| Vigilancia     | Sentry en la web y una comprobación externa de disponibilidad                                                                                                                                   |
+| Legal          | Política de privacidad, baja de cuenta y RGPD                                                                                                                                                   |
 
 ## Claves
 
