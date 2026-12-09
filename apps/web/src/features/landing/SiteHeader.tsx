@@ -1,4 +1,4 @@
-import { Button } from "@/components/ui/button";
+import type { ReactNode } from "react";
 import { BRAND } from "@/lib/brand";
 
 const LINKS = [
@@ -6,7 +6,7 @@ const LINKS = [
   { href: "#conecta", label: "Conecta tu IA" },
 ] as const;
 
-export function SiteHeader() {
+export function SiteHeader({ account }: { account: ReactNode }) {
   return (
     <header className="mx-auto flex max-w-6xl items-center justify-between px-6 py-6">
       <a
@@ -26,9 +26,7 @@ export function SiteHeader() {
             {l.label}
           </a>
         ))}
-        <Button variant="outline" size="sm">
-          Entrar
-        </Button>
+        {account}
       </nav>
     </header>
   );

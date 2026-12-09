@@ -36,8 +36,8 @@ gitGraph
 
 ## Estado
 
-Hoy el repositorio contiene la **web de presentación**. El producto descrito arriba está en
-desarrollo.
+Hoy el repositorio contiene la **web de presentación** y las **cuentas de usuario** sobre
+Supabase, probadas en local. El resto del producto descrito arriba está en desarrollo.
 
 ## Empezar
 
@@ -56,9 +56,10 @@ apps/web/        la web
 assets/brand/    logo, avatar y portada
 docs/            arquitectura y decisiones
 scripts/         utilidades del repositorio
+supabase/        base de datos, seguridad y pruebas
 ```
 
-[Cómo se trabaja](CONTRIBUTING.md) · [Arquitectura](docs/arquitectura.md) · [Decisiones](docs/decisiones/)
+[Cómo se trabaja](CONTRIBUTING.md) · [Arquitectura](docs/arquitectura.md) · [Supabase](docs/supabase.md) · [Operaciones](docs/supabase-operaciones.md) · [Decisiones](docs/decisiones/)
 
 ## Aviso
 

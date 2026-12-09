@@ -11,16 +11,17 @@ pnpm dev
 
 ## Comandos
 
-| Comando             | Qué hace                                                     |
-| ------------------- | ------------------------------------------------------------ |
-| `pnpm dev`          | Arranca la web en local                                      |
-| `pnpm build`        | Genera la versión de producción                              |
-| `pnpm test`         | Ejecuta las pruebas                                          |
-| `pnpm lint`         | Revisa formato, lint y límites entre carpetas                |
-| `pnpm knip`         | Busca ficheros, exports y dependencias sin usar              |
-| `pnpm check`        | Todo lo anterior: es lo que ejecuta GitHub                   |
-| `pnpm gen <nombre>` | Crea un paquete en `packages/`                               |
-| `pnpm ship`         | Desde tu rama: comprueba, sube, abre el PR y lo une a `main` |
+| Comando             | Qué hace                                                        |
+| ------------------- | --------------------------------------------------------------- |
+| `pnpm dev`          | Arranca la web en local                                         |
+| `pnpm build`        | Genera la versión de producción                                 |
+| `pnpm test`         | Ejecuta las pruebas                                             |
+| `pnpm lint`         | Revisa formato, lint y límites entre carpetas                   |
+| `pnpm knip`         | Busca ficheros, exports y dependencias sin usar                 |
+| `pnpm e2e`          | Pruebas en Chrome real contra Supabase local (Docker en marcha) |
+| `pnpm check`        | Todo lo anterior: es lo que ejecuta GitHub                      |
+| `pnpm gen <nombre>` | Crea un paquete en `packages/`                                  |
+| `pnpm ship`         | Desde tu rama: comprueba, sube, abre el PR y lo une a `main`    |
 
 ## Flujo
 

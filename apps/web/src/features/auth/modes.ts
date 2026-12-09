@@ -1,0 +1,53 @@
+import { supabase } from "@/lib/supabase";
+
+export type AuthMode = "sign-in" | "sign-up" | "recover" | "new-password";
+
+interface Credentials {
+  email: string;
+  password: string;
+}
+
+interface ModeConfig {
+  title: string;
+  action: string;
+  fields: readonly (keyof Credentials)[];
+  /** Texto que se muestra al terminar; sin él, el diálogo se cierra. */
+  done?: string;
+  submit: (values: Credentials) => Promise<{ error: { code?: string } | null }>;
+}
+
+function client() {
+  if (!supabase) throw new Error("Supabase no está configurado");
+  return supabase.auth;
+}
+
+export const MODES: Record<AuthMode, ModeConfig> = {
+  "sign-in": {
+    title: "Entrar",
+    action: "Iniciar sesión",
+    fields: ["email", "password"],
+    submit: (values) => client().signInWithPassword(values),
+  },
+  "sign-up": {
+    title: "Crear cuenta",
+    action: "Registrarme",
+    fields: ["email", "password"],
+    done: "Revisa tu correo para confirmar la cuenta.",
+    submit: (values) =>
+      client().signUp({ ...values, options: { emailRedirectTo: window.location.origin } }),
+  },
+  recover: {
+    title: "Recuperar contraseña",
+    action: "Enviar enlace",
+    fields: ["email"],
+    done: "Si el correo tiene cuenta, recibirás un enlace.",
+    submit: ({ email }) =>
+      client().resetPasswordForEmail(email, { redirectTo: window.location.origin }),
+  },
+  "new-password": {
+    title: "Nueva contraseña",
+    action: "Guardar",
+    fields: ["password"],
+    submit: ({ password }) => client().updateUser({ password }),
+  },
+};
