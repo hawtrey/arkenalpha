@@ -109,8 +109,8 @@ Cada cambio va en una rama y entra en `main` con un pull request en verde.
 | Tipos                            | `tsc`                                                 |
 | Pruebas                          | Vitest, con una prueba de que la portada se renderiza |
 | Ficheros y dependencias sin usar | Knip                                                  |
-| Límites entre partes del código  | dependency-cruiser                                    |
-| Crear aplicaciones y paquetes    | `turbo gen`                                           |
+| Límites entre partes del código  | Biome                                                 |
+| Crear paquetes                   | `pnpm gen`                                            |
 | Comprobaciones antes de commit   | Lefthook                                              |
 | Formato de mensajes de commit    | commitlint (`<type>: <descripción>`)                  |
 | Comprobaciones en GitHub         | GitHub Actions                                        |

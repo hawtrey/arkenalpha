@@ -11,15 +11,15 @@ pnpm dev
 
 ## Comandos
 
-| Comando | Qué hace |
-|---|---|
-| `pnpm dev` | Arranca la web en local |
-| `pnpm build` | Genera la versión de producción |
-| `pnpm test` | Ejecuta las pruebas |
-| `pnpm lint` | Revisa formato, lint y límites entre carpetas |
-| `pnpm knip` | Busca ficheros, exports y dependencias sin usar |
-| `pnpm check` | Todo lo anterior: es lo que ejecuta GitHub |
-| `pnpm gen <nombre>` | Crea un paquete en `packages/` |
+| Comando             | Qué hace                                        |
+| ------------------- | ----------------------------------------------- |
+| `pnpm dev`          | Arranca la web en local                         |
+| `pnpm build`        | Genera la versión de producción                 |
+| `pnpm test`         | Ejecuta las pruebas                             |
+| `pnpm lint`         | Revisa formato, lint y límites entre carpetas   |
+| `pnpm knip`         | Busca ficheros, exports y dependencias sin usar |
+| `pnpm check`        | Todo lo anterior: es lo que ejecuta GitHub      |
+| `pnpm gen <nombre>` | Crea un paquete en `packages/`                  |
 
 ## Flujo
 
