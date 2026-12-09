@@ -61,7 +61,7 @@
               "options": {
                 "patterns": [
                   {
-                    "group": ["@/features/**", "../../**"],
+                    "group": ["@/features/**", "../**"],
                     "message": "Una funcionalidad no importa de otra: dentro de la tuya usa rutas ./ (sin subir con ../) y baja lo común a components o lib."
                   },
                   {
