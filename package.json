@@ -16,7 +16,8 @@
     "knip": "knip",
     "check": "biome check --error-on-warnings . && turbo run typecheck test build && knip",
     "prepare": "lefthook install",
-    "gen": "node scripts/new-package.mjs"
+    "gen": "node scripts/new-package.mjs",
+    "ship": "node scripts/ship.mjs"
   },
   "devDependencies": {
     "@biomejs/biome": "^2.6.10",
