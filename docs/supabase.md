@@ -34,6 +34,8 @@ pnpm db:reset && pnpm db:test && pnpm db:types
 Toda tabla nueva lleva RLS activado, permisos explícitos y pruebas de que un usuario no accede a
 lo de otro. `pnpm check` no ejecuta `db:test` porque necesita Docker: lánzalo tú.
 
+Operaciones, copias de seguridad y fiabilidad: [supabase-operaciones.md](supabase-operaciones.md).
+
 ## Llevarlo a la nube (una vez)
 
 1. Crear el proyecto en supabase.com, en una región europea.

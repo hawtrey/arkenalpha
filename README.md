@@ -59,7 +59,7 @@ scripts/         utilidades del repositorio
 supabase/        base de datos, seguridad y pruebas
 ```
 
-[Cómo se trabaja](CONTRIBUTING.md) · [Arquitectura](docs/arquitectura.md) · [Supabase](docs/supabase.md) · [Decisiones](docs/decisiones/)
+[Cómo se trabaja](CONTRIBUTING.md) · [Arquitectura](docs/arquitectura.md) · [Supabase](docs/supabase.md) · [Operaciones](docs/supabase-operaciones.md) · [Decisiones](docs/decisiones/)
 
 ## Aviso
 

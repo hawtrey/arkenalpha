@@ -24,7 +24,8 @@
     "db:test": "supabase test db",
     "db:types": "supabase gen types typescript --local > apps/web/src/lib/database.types.ts && biome format --write apps/web/src/lib/database.types.ts",
     "e2e": "pnpm --filter arkenalpha-web e2e",
-    "db:verify": "supabase db reset && supabase test db && supabase db lint && pnpm db:types"
+    "db:verify": "supabase db reset && supabase test db && supabase db lint && pnpm db:types",
+    "db:backup": "node scripts/db-backup.mjs"
   },
   "devDependencies": {
     "@biomejs/biome": "^2.6.10",
