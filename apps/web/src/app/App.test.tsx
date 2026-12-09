@@ -45,7 +45,7 @@ test("aprobar la orden de ejemplo anima la respuesta con LazyMotion", async () =
   expect(await screen.findByText("Aprobada. La orden está en camino.")).toBeTruthy();
 });
 
-test("sin versión publicada la descarga avisa y el pie enlaza al repositorio oficial", () => {
+test("sin versión publicada la descarga avisa y la cabecera y el pie enlazan al repositorio", () => {
   render(<App />);
   const header = within(screen.getByRole("banner"));
   const download = header.getByRole("button", { name: "Próximamente para Windows" });
@@ -54,7 +54,9 @@ test("sin versión publicada la descarga avisa y el pie enlaza al repositorio of
   expect(footer.getByRole("link", { name: "Código en GitHub" }).getAttribute("href")).toBe(
     REPO_URL,
   );
-  expect(header.queryByRole("link", { name: /GitHub/ })).toBeNull();
+  expect(header.getByRole("link", { name: "Código en GitHub" }).getAttribute("href")).toBe(
+    REPO_URL,
+  );
 });
 
 test("con versión publicada, Windows descarga el instalador y el resto ve la versión", () => {

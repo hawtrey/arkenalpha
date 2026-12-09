@@ -1,6 +1,7 @@
 import { AnimatePresence, m } from "motion/react";
 import { type ReactNode, useEffect, useRef, useState } from "react";
-import { BRAND } from "@/lib/brand";
+import { GitHubIcon } from "@/components/brand-icons";
+import { BRAND, REPO_URL } from "@/lib/brand";
 import { cn } from "@/lib/utils";
 import { DownloadButton } from "./DownloadButton";
 import { useActiveSection, useScrolled } from "./header-hooks";
@@ -124,6 +125,19 @@ export function SiteHeader({ account }: { account: ReactNode }) {
             <NavLinks active={active} className="px-3.5 py-2" />
           </nav>
           <div className="ml-auto flex items-center gap-1.5">
+            <a
+              href={REPO_URL}
+              target="_blank"
+              rel="noreferrer"
+              aria-label="Código en GitHub"
+              title="Código en GitHub"
+              className={cn(
+                "hidden size-9 place-items-center rounded-full text-dim transition-colors hover:bg-white/[0.06] hover:text-white sm:grid",
+                FOCUS_RING,
+              )}
+            >
+              <GitHubIcon />
+            </a>
             {account}
             <DownloadButton className="ml-1.5 h-9 px-4 text-sm max-md:hidden" />
             <button
