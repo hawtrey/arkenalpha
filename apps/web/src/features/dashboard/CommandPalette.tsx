@@ -31,7 +31,7 @@ export function CommandPalette({ open, onOpenChange, onNavigate, onSignOut }: Pr
         placeholder="Ir a una sección o ejecutar una acción…"
         className="w-full border-b border-line bg-transparent px-4 py-3.5 text-ink outline-none placeholder:text-dim"
       />
-      <Command.List className="max-h-80 overflow-y-auto p-1">
+      <Command.List className="max-h-[26rem] overflow-y-auto p-1">
         <Command.Empty className="px-4 py-6 text-center text-sm text-dim">
           Nada coincide con tu búsqueda.
         </Command.Empty>
