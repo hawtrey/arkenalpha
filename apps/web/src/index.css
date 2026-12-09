@@ -116,7 +116,9 @@
   *,
   *::before,
   *::after {
+    /* biome-ignore lint/complexity/noImportantStyles: reduced motion debe ganar siempre */
     animation-duration: 0.01ms !important;
+    /* biome-ignore lint/complexity/noImportantStyles: reduced motion debe ganar siempre */
     transition-duration: 0.01ms !important;
   }
 }

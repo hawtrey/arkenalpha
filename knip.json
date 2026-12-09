@@ -1,0 +1,9 @@
+{
+  "$schema": "./node_modules/knip/schema.json",
+  "workspaces": {
+    ".": {},
+    "apps/web": {
+      "ignore": ["src/components/ui/**", "src/lib/utils.ts"]
+    }
+  }
+}
