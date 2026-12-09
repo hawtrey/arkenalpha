@@ -1,4 +1,4 @@
-import { formatChange, SERIES_START } from "./series";
+import { formatChange, gridLevels, SERIES_START } from "./series";
 
 const PITCH = 6;
 const DEPTH = 0.62;
@@ -8,9 +8,6 @@ const AXIS = 78;
 const BAND = 240;
 const SPOT = 170;
 const TAU = Math.PI * 2;
-/** Pasos posibles de la rejilla, en puntos de variación; se usa el primero que deja pocas líneas. */
-const STEPS = [1, 2, 5, 10, 20, 50] as const;
-const MAX_LINES = 5;
 /** Distancia a la etiqueta del último precio por debajo de la cual se oculta el rótulo del eje. */
 const TAG_CLEAR = 26;
 const TINT = ["#7dcfff", "#7aa2f7", "#bb9af7"] as const;
@@ -128,13 +125,6 @@ function tint(s: Scene, { ctx }: Layer, colors: readonly string[]) {
   ctx.fillStyle = gradient;
   ctx.fillRect(0, 0, s.w, s.h);
   ctx.globalCompositeOperation = "source-over";
-}
-
-function gridLevels(min: number, max: number) {
-  const step = STEPS.find((s) => (max - min) / s <= MAX_LINES) ?? STEPS[STEPS.length - 1];
-  const levels: number[] = [];
-  for (let level = Math.ceil(min / step) * step; level <= max; level += step) levels.push(level);
-  return levels;
 }
 
 /** Prepara las capas fijas (puntos y línea) de la serie para un lienzo de w × h píxeles CSS. */

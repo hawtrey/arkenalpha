@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/brand/banner.svg" alt="ArkenAlpha. Invierte con tesis, no con impulsos. Gráfico de un índice de ejemplo." width="100%">
+  <img src="assets/brand/banner.svg" alt="ArkenAlpha. Invierte con tesis, no con impulsos. Gráfico del S&amp;P 500 en el último año." width="100%">
 </p>
 
 <p align="center">

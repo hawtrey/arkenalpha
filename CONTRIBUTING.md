@@ -22,6 +22,7 @@ pnpm dev
 | `pnpm check`        | Todo lo anterior: es lo que ejecuta GitHub                       |
 | `pnpm gen <nombre>` | Crea un paquete en `packages/`                                   |
 | `pnpm ship`         | Desde tu rama: comprueba, sube, abre el PR y lo une a `main`     |
+| `pnpm brand`        | Rehace el banner del README con el S&P 500 real del último año   |
 
 ## Flujo
 

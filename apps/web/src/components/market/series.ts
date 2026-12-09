@@ -65,3 +65,15 @@ const ROUND = percent(0);
 export function formatChange(value: number, precise = true) {
   return (precise ? PRECISE : ROUND).format(value / SERIES_START - 1);
 }
+
+/** Pasos posibles de la rejilla, en puntos de variación; se usa el primero que deja pocas líneas. */
+const STEPS = [1, 2, 5, 10, 20, 50] as const;
+const MAX_LINES = 5;
+
+/** Niveles de la rejilla del eje entre el mínimo y el máximo de la serie. */
+export function gridLevels(min: number, max: number) {
+  const step = STEPS.find((s) => (max - min) / s <= MAX_LINES) ?? STEPS[STEPS.length - 1];
+  const levels: number[] = [];
+  for (let level = Math.ceil(min / step) * step; level <= max; level += step) levels.push(level);
+  return levels;
+}
