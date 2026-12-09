@@ -11,21 +11,22 @@ pnpm dev
 
 ## Comandos
 
-| Comando             | Qué hace                                        |
-| ------------------- | ----------------------------------------------- |
-| `pnpm dev`          | Arranca la web en local                         |
-| `pnpm build`        | Genera la versión de producción                 |
-| `pnpm test`         | Ejecuta las pruebas                             |
-| `pnpm lint`         | Revisa formato, lint y límites entre carpetas   |
-| `pnpm knip`         | Busca ficheros, exports y dependencias sin usar |
-| `pnpm check`        | Todo lo anterior: es lo que ejecuta GitHub      |
-| `pnpm gen <nombre>` | Crea un paquete en `packages/`                  |
+| Comando             | Qué hace                                                     |
+| ------------------- | ------------------------------------------------------------ |
+| `pnpm dev`          | Arranca la web en local                                      |
+| `pnpm build`        | Genera la versión de producción                              |
+| `pnpm test`         | Ejecuta las pruebas                                          |
+| `pnpm lint`         | Revisa formato, lint y límites entre carpetas                |
+| `pnpm knip`         | Busca ficheros, exports y dependencias sin usar              |
+| `pnpm check`        | Todo lo anterior: es lo que ejecuta GitHub                   |
+| `pnpm gen <nombre>` | Crea un paquete en `packages/`                               |
+| `pnpm ship`         | Desde tu rama: comprueba, sube, abre el PR y lo une a `main` |
 
 ## Flujo
 
 1. Rama desde `main`: `feat/...`, `fix/...`, `chore/...`.
 2. Commits `<type>: <descripción>`: feat, fix, refactor, docs, test, chore, perf.
-3. Pull request. Se une a `main` solo con las comprobaciones en verde.
+3. `pnpm ship`: pull request y unión a `main`, solo con las comprobaciones en verde.
 
 `main` no está protegida en GitHub, así que el paso 3 depende de respetarlo.
 
