@@ -90,6 +90,13 @@ psql "postgresql://postgres:postgres@127.0.0.1:54322/postgres" -f <fecha>-datos.
 | Vigilancia     | Sentry en la web y una comprobación externa de disponibilidad                                                                                                                                   |
 | Legal          | Política de privacidad, baja de cuenta y RGPD                                                                                                                                                   |
 
+## Acceso con Google y GitHub
+
+Callback de ambas apps OAuth: `https://ctowwbhzhsdlupwsxbig.supabase.co/auth/v1/callback`.
+Los identificadores y secretos viven solo en `supabase/.env` (ignorado por git) y se leen con
+`env(...)` en `remotes.production.auth.external`. Variables: `SUPABASE_AUTH_EXTERNAL_GOOGLE_CLIENT_ID`,
+`..._GOOGLE_SECRET`, `..._GITHUB_CLIENT_ID` y `..._GITHUB_SECRET`. Después, `config push` como siempre.
+
 ## Claves
 
 La clave **publicable** va en la web. La clave **secreta** (`service_role`), la contraseña de la

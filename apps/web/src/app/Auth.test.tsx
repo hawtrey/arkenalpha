@@ -5,6 +5,8 @@ const auth = vi.hoisted(() => ({
   getSession: vi.fn(),
   onAuthStateChange: vi.fn(),
   signInWithPassword: vi.fn(),
+  signInWithOAuth: vi.fn(),
+  signInWithOtp: vi.fn(),
   signUp: vi.fn(),
   signOut: vi.fn(),
   resetPasswordForEmail: vi.fn(),
@@ -67,4 +69,31 @@ test("un campo vacío muestra un aviso propio y no llama a Supabase", async () =
   const alerts = screen.getAllByRole("alert").map((a) => a.textContent);
   expect(alerts).toEqual(["Escribe tu correo.", "Escribe tu contraseña."]);
   expect(auth.signInWithPassword).not.toHaveBeenCalled();
+});
+
+test("continuar con Google inicia el flujo OAuth hacia la web", async () => {
+  auth.signInWithOAuth.mockResolvedValue({ error: null });
+  render(<App />);
+  fireEvent.click(await screen.findByRole("button", { name: "Entrar" }));
+  fireEvent.click(screen.getByRole("button", { name: "Continuar con Google" }));
+  await waitFor(() =>
+    expect(auth.signInWithOAuth).toHaveBeenCalledWith({
+      provider: "google",
+      options: { redirectTo: window.location.origin },
+    }),
+  );
+});
+
+test("entrar con enlace envía el correo sin crear cuentas nuevas", async () => {
+  auth.signInWithOtp.mockResolvedValue({ error: null });
+  render(<App />);
+  fireEvent.click(await screen.findByRole("button", { name: "Entrar" }));
+  fireEvent.click(screen.getByRole("button", { name: "Entrar con enlace" }));
+  fill("Correo", "ana@example.test");
+  fireEvent.click(screen.getByRole("button", { name: "Enviar enlace" }));
+  await screen.findByText(/recibirás un enlace/);
+  expect(auth.signInWithOtp).toHaveBeenCalledWith({
+    email: "ana@example.test",
+    options: { emailRedirectTo: window.location.origin, shouldCreateUser: false },
+  });
 });

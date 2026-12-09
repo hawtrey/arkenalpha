@@ -1,6 +1,8 @@
 import { supabase } from "@/lib/supabase";
 
-export type AuthMode = "sign-in" | "sign-up" | "recover" | "new-password";
+export type AuthMode = "sign-in" | "sign-up" | "magic-link" | "recover" | "new-password";
+
+export type OAuthProvider = "google" | "github";
 
 interface Credentials {
   email: string;
@@ -36,6 +38,17 @@ export const MODES: Record<AuthMode, ModeConfig> = {
     submit: (values) =>
       client().signUp({ ...values, options: { emailRedirectTo: window.location.origin } }),
   },
+  "magic-link": {
+    title: "Enlace de acceso",
+    action: "Enviar enlace",
+    fields: ["email"],
+    done: "Si puedes entrar con ese correo, recibirás un enlace.",
+    submit: ({ email }) =>
+      client().signInWithOtp({
+        email,
+        options: { emailRedirectTo: window.location.origin, shouldCreateUser: false },
+      }),
+  },
   recover: {
     title: "Recuperar contraseña",
     action: "Enviar enlace",
@@ -51,3 +64,7 @@ export const MODES: Record<AuthMode, ModeConfig> = {
     submit: ({ password }) => client().updateUser({ password }),
   },
 };
+
+export function signInWithProvider(provider: OAuthProvider) {
+  return client().signInWithOAuth({ provider, options: { redirectTo: window.location.origin } });
+}

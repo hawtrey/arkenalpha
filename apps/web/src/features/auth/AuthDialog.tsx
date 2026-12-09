@@ -2,7 +2,7 @@ import { type FormEvent, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { errorMessage, FALLBACK_ERROR } from "./messages";
-import { type AuthMode, MODES } from "./modes";
+import { type AuthMode, MODES, type OAuthProvider, signInWithProvider } from "./modes";
 
 const FIELDS = {
   email: { label: "Correo", type: "email", empty: "Escribe tu correo." },
@@ -13,6 +13,13 @@ function autoComplete(field: keyof typeof FIELDS, mode: AuthMode) {
   if (field === "email") return "email";
   return mode === "sign-in" ? "current-password" : "new-password";
 }
+
+const PROVIDERS: readonly { id: OAuthProvider; label: string }[] = [
+  { id: "google", label: "Continuar con Google" },
+  { id: "github", label: "Continuar con GitHub" },
+];
+
+const SOCIAL_MODES: readonly AuthMode[] = ["sign-in", "sign-up"];
 
 interface Props {
   mode: AuthMode;
@@ -26,6 +33,16 @@ export function AuthDialog({ mode, onMode, onClose }: Props) {
   const [missing, setMissing] = useState<readonly string[]>([]);
   const [notice, setNotice] = useState("");
   const [busy, setBusy] = useState(false);
+
+  async function handleProvider(provider: OAuthProvider) {
+    setError("");
+    try {
+      const { error: failure } = await signInWithProvider(provider);
+      if (failure) setError(errorMessage(failure.code));
+    } catch {
+      setError(FALLBACK_ERROR);
+    }
+  }
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -94,11 +111,31 @@ export function AuthDialog({ mode, onMode, onClose }: Props) {
             </Button>
           </form>
         )}
+        {!notice && SOCIAL_MODES.includes(mode) && (
+          <div className="mt-4 space-y-2">
+            {PROVIDERS.map(({ id, label }) => (
+              <Button
+                key={id}
+                type="button"
+                variant="outline"
+                className="w-full"
+                onClick={() => handleProvider(id)}
+              >
+                {label}
+              </Button>
+            ))}
+          </div>
+        )}
         <div className="mt-5 flex justify-between text-sm">
           {mode === "sign-in" ? (
-            <Button variant="link" size="sm" onClick={() => onMode("recover")}>
-              He olvidado la contraseña
-            </Button>
+            <>
+              <Button variant="link" size="sm" onClick={() => onMode("recover")}>
+                He olvidado la contraseña
+              </Button>
+              <Button variant="link" size="sm" onClick={() => onMode("magic-link")}>
+                Entrar con enlace
+              </Button>
+            </>
           ) : (
             <span />
           )}
