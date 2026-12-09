@@ -17,6 +17,9 @@ pnpm db:stop
 Copia `apps/web/.env.example` a `apps/web/.env.local` y rellena la URL y la clave publicable.
 Sin esas variables la web funciona, con las cuentas desactivadas.
 
+Las pruebas de extremo a extremo (`pnpm e2e`) leen esos correos del buzón local, así que
+requieren Supabase en marcha.
+
 Los correos de confirmación no salen a internet: se leen en http://127.0.0.1:54324.
 Panel de la base: http://127.0.0.1:54323.
 
