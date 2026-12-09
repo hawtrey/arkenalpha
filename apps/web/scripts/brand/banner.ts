@@ -11,10 +11,20 @@ export interface BannerChart {
   label: string;
 }
 
-const W = 1280;
-const H = 440;
-const X0 = 580;
-const X1 = 1150;
+/** Medidas de cada imagen; el titular y el gráfico se desplazan `dy` hacia abajo. */
+export interface BannerLayout {
+  w: number;
+  h: number;
+  x0: number;
+  x1: number;
+  dy: number;
+}
+
+/** Cabecera del README. */
+const README_LAYOUT: BannerLayout = { w: 1280, h: 440, x0: 580, x1: 1150, dy: 0 };
+/** Vista previa al compartir la web (Open Graph). */
+export const SHARE_LAYOUT: BannerLayout = { w: 1200, h: 630, x0: 560, x1: 1070, dy: 95 };
+
 const TOP = 92;
 const BOTTOM = 352;
 /** Distancia a la etiqueta del último valor por debajo de la cual se oculta el rótulo del eje. */
@@ -36,25 +46,25 @@ interface Plot {
   max: number;
 }
 
-function plot(values: readonly number[]): Plot {
+function plot(values: readonly number[], { x0, x1, dy }: BannerLayout): Plot {
   const min = Math.min(...values);
   const max = Math.max(...values);
-  const yOf = (value: number) => BOTTOM - ((value - min) / (max - min)) * (BOTTOM - TOP);
+  const yOf = (value: number) => BOTTOM + dy - ((value - min) / (max - min)) * (BOTTOM - TOP);
   const points = values.map(
-    (value, i) => [X0 + (i / (values.length - 1)) * (X1 - X0), yOf(value)] as const,
+    (value, i) => [x0 + (i / (values.length - 1)) * (x1 - x0), yOf(value)] as const,
   );
   return { points, yOf, min, max };
 }
 
-function defs({ points }: Plot) {
+function defs({ points }: Plot, { w: W, h: H, x0: X0, x1: X1, dy }: BannerLayout) {
   const line = points.map(([x, y], i) => `${i ? "L" : "M"}${r1(x)} ${r1(y)}`).join("");
   const area = `${line}L${X1} ${H}L${X0} ${H}Z`;
   const full = `maskUnits="userSpaceOnUse" x="0" y="0" width="${W}" height="${H}"`;
   return `<defs>
 ${clip(W, H)}
-<radialGradient id="glow" cx="${X1 - 120}" cy="${TOP + 40}" r="520" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="${COLOR.purple}" stop-opacity=".16"/><stop offset=".55" stop-color="${COLOR.blue}" stop-opacity=".05"/><stop offset="1" stop-color="${COLOR.blue}" stop-opacity="0"/></radialGradient>
+<radialGradient id="glow" cx="${X1 - 120}" cy="${TOP + dy + 40}" r="520" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="${COLOR.purple}" stop-opacity=".16"/><stop offset=".55" stop-color="${COLOR.blue}" stop-opacity=".05"/><stop offset="1" stop-color="${COLOR.blue}" stop-opacity="0"/></radialGradient>
 <linearGradient id="hue" x1="${X0}" x2="${X1}" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="${COLOR.cyan}"/><stop offset=".5" stop-color="${COLOR.blue}"/><stop offset="1" stop-color="${COLOR.purple}"/></linearGradient>
-<linearGradient id="fadeY" y1="${TOP}" y2="${H}" x1="0" x2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#fff" stop-opacity=".45"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<linearGradient id="fadeY" y1="${TOP + dy}" y2="${H}" x1="0" x2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#fff" stop-opacity=".45"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
 <linearGradient id="fadeX" x1="${X0 - 40}" x2="${X0 + 220}" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff"/></linearGradient>
 <pattern id="dots" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="3.5" cy="3.5" r="1.35" fill="#fff"/></pattern>
 <mask id="dotMask" ${full}><path d="${area}" fill="url(#dots)"/></mask>
@@ -66,7 +76,7 @@ ${clip(W, H)}
 <path id="line" d="${line}" fill="none"/>`;
 }
 
-function grid({ yOf, min, max, points }: Plot) {
+function grid({ yOf, min, max, points }: Plot, { x0: X0, x1: X1 }: BannerLayout) {
   const tipY = points.at(-1)?.[1] ?? 0;
   return gridLevels(min, max)
     .map((level) => {
@@ -83,7 +93,7 @@ function grid({ yOf, min, max, points }: Plot) {
     .join("\n");
 }
 
-function series() {
+function series({ h: H, x0: X0, x1: X1 }: BannerLayout) {
   return `<g mask="url(#maskX)">
 <g mask="url(#maskY)"><rect x="${X0}" y="0" width="${X1 - X0}" height="${H}" fill="url(#hue)" mask="url(#dotMask)"/></g>
 <use href="#line" stroke="url(#hue)" stroke-width="6" opacity=".45" filter="url(#blur)"/>
@@ -91,7 +101,7 @@ function series() {
 </g>`;
 }
 
-function tip({ points }: Plot, last: number) {
+function tip({ points }: Plot, last: number, { w: W, x1: X1 }: BannerLayout) {
   const [x, y] = points.at(-1) ?? [X1, BOTTOM];
   const tone = last >= SERIES_START ? COLOR.gain : COLOR.loss;
   return `<path d="M${r1(x)} ${r1(y)}H${X1 + 8}" stroke="${tone}" stroke-opacity=".55" stroke-dasharray="3 4"/>
@@ -102,33 +112,34 @@ function tip({ points }: Plot, last: number) {
 ${text(FONTS.mono, formatChange(last), 12.5, [X1 + 17, y + 4.5], COLOR.night)}`;
 }
 
-function headline() {
+function headline(dy: number) {
   const title = { tracking: -1.6 };
-  return `${logo(72, 58, 40)}
-${text(FONTS.semi, "ArkenAlpha", 22, [124, 86], COLOR.white, { tracking: -0.3 })}
-${text(FONTS.semi, "Invierte con tesis,", 60, [70, 196], COLOR.white, title)}
-${text(FONTS.semi, "no con impulsos.", 60, [70, 264], COLOR.white, title)}
-${SUBTITLE.map((line, i) => text(FONTS.regular, line, 19, [72, 322 + i * 29], COLOR.dim)).join("\n")}`;
+  return `${logo(72, 58 + dy, 40)}
+${text(FONTS.semi, "ArkenAlpha", 22, [124, 86 + dy], COLOR.white, { tracking: -0.3 })}
+${text(FONTS.semi, "Invierte con tesis,", 60, [70, 196 + dy], COLOR.white, title)}
+${text(FONTS.semi, "no con impulsos.", 60, [70, 264 + dy], COLOR.white, title)}
+${SUBTITLE.map((line, i) => text(FONTS.regular, line, 19, [72, 322 + dy + i * 29], COLOR.dim)).join("\n")}`;
 }
 
-/** Cabecera del README: el titular de la web junto al gráfico de mercado. */
-export function banner(chart: BannerChart) {
-  const p = plot(chart.values);
+/** El titular de la web junto al gráfico de mercado. */
+export function banner(chart: BannerChart, layout: BannerLayout = README_LAYOUT) {
+  const { w: W, h: H } = layout;
+  const p = plot(chart.values, layout);
   const last = chart.values.at(-1) ?? SERIES_START;
   const caption = text(FONTS.regular, chart.caption, 12.5, [W - 40, H - 24], COLOR.dim, {
     anchor: "end",
     opacity: 0.75,
   });
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="ArkenAlpha. Invierte con tesis, no con impulsos. ${escapeXml(chart.label)}.">
-${defs(p)}
+${defs(p, layout)}
 <g clip-path="url(#clip)">
 ${frame(W, H)}
 <rect width="${W}" height="${H}" fill="url(#glow)"/>
-${grid(p)}
-${series()}
-${tip(p, last)}
+${grid(p, layout)}
+${series(layout)}
+${tip(p, last, layout)}
 ${caption}
-${headline()}
+${headline(layout.dy)}
 </g>
 </svg>
 `;
