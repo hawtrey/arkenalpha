@@ -33,4 +33,4 @@ pnpm dev
 
 - **Al hacer commit:** Biome sobre los ficheros preparados y formato del mensaje.
 - **Al subir:** `pnpm check`.
-- **En GitHub:** `pnpm check` en cada pull request y en `main`.
+- **En GitHub:** en manual por ahora (ver `.github/workflows/ci.yml`).

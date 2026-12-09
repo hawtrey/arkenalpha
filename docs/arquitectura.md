@@ -23,10 +23,12 @@ apps/web/src/
 Dependencias en un solo sentido: `app` → `features` → `components` y `lib`.
 
 - Una funcionalidad no importa de otra. Dentro de la suya usa rutas `./`, sin subir con `../`.
+- Una funcionalidad es plana o solo importa hacia abajo: una subcarpeta no puede subir a su padre.
 - `components` y `lib` no importan de `features` ni de `app`.
 - Una aplicación no importa de otra; lo común pasa a `packages/` cuando lo usa la segunda.
 
-Lo comprueba Biome (`noRestrictedImports` y `noImportCycles` en `biome.json`).
+Lo comprueba Biome (`noRestrictedImports` y `noImportCycles` en `biome.json`), salvo la regla
+entre aplicaciones, que habrá que añadir cuando exista la segunda. `pnpm gen` crea solo paquetes.
 
 ## Logo
 

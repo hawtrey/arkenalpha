@@ -85,14 +85,7 @@
               "options": {
                 "patterns": [
                   {
-                    "group": [
-                      "@/features/**",
-                      "@/app/**",
-                      "../features/**",
-                      "../app/**",
-                      "../../features/**",
-                      "../../app/**"
-                    ],
+                    "group": ["**/features/**", "**/app/**"],
                     "message": "components y lib no importan de capas superiores."
                   }
                 ]

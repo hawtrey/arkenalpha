@@ -1,10 +1,43 @@
 <p align="center">
-  <img src="apps/web/public/logo.svg" alt="Logo de ArkenAlpha" width="200">
+  <img src="assets/brand/banner.svg" alt="ArkenAlpha: cada tesis es una rama" width="100%">
 </p>
 
-<h1 align="center">ArkenAlpha</h1>
+<p align="center">
+  <img alt="Estado: versión de prueba" src="https://img.shields.io/badge/estado-versi%C3%B3n%20de%20prueba-e0af68?style=flat-square">
+  <img alt="React 19" src="https://img.shields.io/badge/React-19-7dcfff?style=flat-square&logo=react&logoColor=white">
+  <img alt="TypeScript 7" src="https://img.shields.io/badge/TypeScript-7-7aa2f7?style=flat-square&logo=typescript&logoColor=white">
+  <img alt="Vite 8" src="https://img.shields.io/badge/Vite-8-bb9af7?style=flat-square&logo=vite&logoColor=white">
+  <img alt="Licencia propietaria" src="https://img.shields.io/badge/licencia-propietaria-1b2340?style=flat-square">
+</p>
 
-<p align="center">Cada tesis es una rama.</p>
+## La idea
+
+Una cartera es un conjunto de opiniones que cambian. ArkenAlpha trata cada una como una rama:
+nace, se revisa, recibe avisos y termina en una decisión.
+
+|               |                                                   |
+| ------------- | ------------------------------------------------- |
+| **Recuerda**  | Guarda lo que piensas de cada posición y por qué. |
+| **Vigila**    | Sigue el mercado mientras no estás.               |
+| **Propone**   | Sugiere el siguiente paso.                        |
+| **No decide** | Tú apruebas cada orden.                           |
+
+```mermaid
+gitGraph
+  commit id: "cartera"
+  branch tesis-nvda
+  commit id: "tesis"
+  commit id: "revisada"
+  checkout main
+  merge tesis-nvda
+  branch riesgo
+  commit id: "reducir 20 %: espera tu OK"
+```
+
+## Estado
+
+Hoy el repositorio contiene la **web de presentación**. El producto descrito arriba está en
+desarrollo.
 
 ## Empezar
 
@@ -12,10 +45,24 @@ Requisitos: Node 24 y pnpm 11.
 
 ```bash
 pnpm install
-pnpm dev
+pnpm dev      # web en local
+pnpm check    # formato, lint, tipos, pruebas, build y código sin usar
 ```
 
-Guía de trabajo en [CONTRIBUTING.md](CONTRIBUTING.md) y mapa en [docs/arquitectura.md](docs/arquitectura.md).
+## Mapa
+
+```
+apps/web/        la web
+assets/brand/    logo, avatar y portada
+docs/            arquitectura y decisiones
+scripts/         utilidades del repositorio
+```
+
+[Cómo se trabaja](CONTRIBUTING.md) · [Arquitectura](docs/arquitectura.md) · [Decisiones](docs/decisiones/)
+
+## Aviso
+
+ArkenAlpha es una herramienta de análisis, no asesoramiento financiero.
 
 ## Licencia
 

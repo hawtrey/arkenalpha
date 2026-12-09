@@ -1,9 +1,9 @@
 name: CI
 
+# En manual mientras la facturación de GitHub bloquee Actions.
+# Para reactivar: añadir pull_request y push (branches: [main]).
 on:
-  pull_request:
-  push:
-    branches: [main]
+  workflow_dispatch:
 
 permissions:
   contents: read

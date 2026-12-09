@@ -1,3 +1,4 @@
+import { execSync } from "node:child_process";
 import { existsSync, mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
@@ -47,4 +48,5 @@ mkdirSync(join(root, "src"), { recursive: true });
 for (const [file, content] of Object.entries(files)) {
   writeFileSync(join(root, file), content);
 }
+execSync(`pnpm biome format --write packages/${name}`, { stdio: "inherit" });
 console.log(`Creado packages/${name}. Ejecuta: pnpm install`);

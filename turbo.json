@@ -1,7 +1,7 @@
 {
   "$schema": "./node_modules/turbo/schema.json",
   "tasks": {
-    "build": { "outputs": ["dist/**"] },
+    "build": { "inputs": ["$TURBO_DEFAULT$", ".env*"], "outputs": ["dist/**"] },
     "test": {},
     "typecheck": {},
     "dev": { "cache": false, "persistent": true }
