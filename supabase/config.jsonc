@@ -506,32 +506,7 @@
         "additional_redirect_urls": ["https://arkenalpha.ivamba1998.workers.dev"],
         "email": {
           "max_frequency": "1m0s",
-          "otp_length": 8,
-          "template": {
-            "confirmation": {
-              "subject": "Confirma tu correo en ArkenAlpha",
-              "content_path": "./supabase/templates/confirmation.html"
-            },
-            "recovery": {
-              "subject": "Restablece tu contraseña de ArkenAlpha",
-              "content_path": "./supabase/templates/recovery.html"
-            },
-            "email_change": {
-              "subject": "Confirma tu nuevo correo en ArkenAlpha",
-              "content_path": "./supabase/templates/email_change.html"
-            },
-            "invite": {
-              "subject": "Te han invitado a ArkenAlpha",
-              "content_path": "./supabase/templates/invite.html"
-            }
-          },
-          "notification": {
-            "password_changed": {
-              "enabled": true,
-              "subject": "Tu contraseña de ArkenAlpha ha cambiado",
-              "content_path": "./supabase/templates/password_changed_notification.html"
-            }
-          }
+          "otp_length": 8
         },
         "mfa": { "totp": { "enroll_enabled": true, "verify_enabled": true } },
         "sms": { "enable_confirmations": true }
