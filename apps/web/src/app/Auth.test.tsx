@@ -59,3 +59,12 @@ test("con sesión se ve el correo y se puede salir", async () => {
   fireEvent.click(screen.getByRole("button", { name: "Salir" }));
   expect(auth.signOut).toHaveBeenCalled();
 });
+
+test("un campo vacío muestra un aviso propio y no llama a Supabase", async () => {
+  render(<App />);
+  fireEvent.click(await screen.findByRole("button", { name: "Entrar" }));
+  fireEvent.click(screen.getByRole("button", { name: "Iniciar sesión" }));
+  const alerts = screen.getAllByRole("alert").map((a) => a.textContent);
+  expect(alerts).toEqual(["Escribe tu correo.", "Escribe tu contraseña."]);
+  expect(auth.signInWithPassword).not.toHaveBeenCalled();
+});
