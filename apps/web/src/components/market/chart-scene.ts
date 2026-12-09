@@ -1,6 +1,5 @@
-import { formatChange, marketSeries } from "./series";
+import { formatChange, SERIES_START } from "./series";
 
-const POINTS = 480;
 const PITCH = 6;
 const DEPTH = 0.62;
 const TOP = 0.16;
@@ -9,10 +8,15 @@ const AXIS = 78;
 const BAND = 240;
 const SPOT = 170;
 const TAU = Math.PI * 2;
-const LEVELS = [100, 110, 120, 130, 140] as const;
+/** Pasos posibles de la rejilla, en puntos de variación; se usa el primero que deja pocas líneas. */
+const STEPS = [1, 2, 5, 10, 20, 50] as const;
+const MAX_LINES = 5;
+/** Distancia a la etiqueta del último precio por debajo de la cual se oculta el rótulo del eje. */
+const TAG_CLEAR = 26;
 const TINT = ["#7dcfff", "#7aa2f7", "#bb9af7"] as const;
 const LIT = ["#d2f3ff", "#cddcff", "#e6d9ff"] as const;
 const GAIN = "#9ece6a";
+const LOSS = "#f7768e";
 const NIGHT = "#05070d";
 const INK = "#d5dcff";
 const LINE = "#141a2e";
@@ -38,6 +42,9 @@ export interface Scene {
   points: Point[];
   min: number;
   max: number;
+  levels: number[];
+  /** Color del último precio: verde si sube respecto al inicio, rojo si baja. */
+  tone: string;
   base: Layer;
   lit: Layer;
   mask: Layer;
@@ -57,6 +64,8 @@ export interface Frame {
   pointer: Spot;
   /** Fase del pulso del último precio, de 0 a 1. */
   pulse: number;
+  /** Opacidad del último precio, de 0 a 1: aparece cuando termina el trazo. */
+  settle: number;
 }
 
 function makeLayer(w: number, h: number, ratio: number): Layer | null {
@@ -121,22 +130,36 @@ function tint(s: Scene, { ctx }: Layer, colors: readonly string[]) {
   ctx.globalCompositeOperation = "source-over";
 }
 
-/** Prepara las capas fijas (puntos y línea) para un lienzo de w × h píxeles CSS. */
-export function createScene(w: number, h: number, ratio: number): Scene | null {
+function gridLevels(min: number, max: number) {
+  const step = STEPS.find((s) => (max - min) / s <= MAX_LINES) ?? STEPS[STEPS.length - 1];
+  const levels: number[] = [];
+  for (let level = Math.ceil(min / step) * step; level <= max; level += step) levels.push(level);
+  return levels;
+}
+
+/** Prepara las capas fijas (puntos y línea) de la serie para un lienzo de w × h píxeles CSS. */
+export function createScene(
+  w: number,
+  h: number,
+  ratio: number,
+  values: readonly number[],
+): Scene | null {
   const base = makeLayer(w, h, ratio);
   const lit = makeLayer(w, h, ratio);
   const mask = makeLayer(w, h, ratio);
-  if (!base || !lit || !mask || w <= AXIS) return null;
-  const values = marketSeries(POINTS);
+  if (!base || !lit || !mask || w <= AXIS || values.length < 2) return null;
   const min = Math.min(...values);
   const max = Math.max(...values);
   const plot = w - AXIS;
   const points = values.map((value, i) => ({
-    x: (i / (POINTS - 1)) * plot,
+    x: (i / (values.length - 1)) * plot,
     y: yOf({ h, min, max }, value),
     value,
   }));
-  const scene = { w, h, plot, points, min, max, base, lit, mask };
+  const last = values[values.length - 1] ?? SERIES_START;
+  const tone = last >= SERIES_START ? GAIN : LOSS;
+  const levels = gridLevels(min, max);
+  const scene = { w, h, plot, points, min, max, levels, tone, base, lit, mask };
   paintDots(scene, base, 1);
   strokeLine(scene, base);
   tint(scene, base, TINT);
@@ -145,11 +168,12 @@ export function createScene(w: number, h: number, ratio: number): Scene | null {
   return scene;
 }
 
-function drawGrid(ctx: CanvasRenderingContext2D, s: Scene) {
+function drawGrid(ctx: CanvasRenderingContext2D, s: Scene, settle: number) {
+  const tagY = s.points[s.points.length - 1]?.y ?? 0;
   ctx.font = FONT;
   ctx.setLineDash([2, 6]);
   ctx.lineWidth = 1;
-  for (const level of LEVELS) {
+  for (const level of s.levels) {
     const y = Math.round(yOf(s, level)) + 0.5;
     ctx.strokeStyle = GRID;
     ctx.beginPath();
@@ -157,7 +181,9 @@ function drawGrid(ctx: CanvasRenderingContext2D, s: Scene) {
     ctx.lineTo(s.plot, y);
     ctx.stroke();
     ctx.fillStyle = AXIS_TEXT;
+    ctx.globalAlpha = Math.abs(y - tagY) < TAG_CLEAR ? 1 - settle : 1;
     ctx.fillText(formatChange(level, false), s.plot + 14, y + 4);
+    ctx.globalAlpha = 1;
   }
   ctx.setLineDash([]);
 }
@@ -192,26 +218,44 @@ function drawHighlight(ctx: CanvasRenderingContext2D, s: Scene, frame: Frame) {
 function drawTag(ctx: CanvasRenderingContext2D, s: Scene, y: number, text: string, live: boolean) {
   ctx.beginPath();
   ctx.roundRect(s.plot + 6, y - 11, AXIS - 10, 22, 5);
-  ctx.fillStyle = live ? GAIN : LINE;
+  ctx.fillStyle = live ? s.tone : LINE;
   ctx.fill();
   ctx.font = FONT;
   ctx.fillStyle = live ? NIGHT : INK;
   ctx.fillText(text, s.plot + 14, y + 4);
 }
 
-function drawTip(ctx: CanvasRenderingContext2D, s: Scene, tip: Point, pulse: number) {
+function drawLead(ctx: CanvasRenderingContext2D, tip: Point) {
+  ctx.shadowColor = "rgb(122 162 247 / 0.9)";
+  ctx.shadowBlur = 10;
+  ctx.fillStyle = "#fff";
+  ctx.beginPath();
+  ctx.arc(tip.x, tip.y, 2.5, 0, TAU);
+  ctx.fill();
+  ctx.shadowBlur = 0;
+}
+
+function drawTip(
+  ctx: CanvasRenderingContext2D,
+  s: Scene,
+  tip: Point,
+  pulse: number,
+  alpha: number,
+) {
   ctx.setLineDash([3, 4]);
-  ctx.strokeStyle = "rgb(158 206 106 / 0.55)";
+  ctx.strokeStyle = s.tone;
+  ctx.globalAlpha = 0.55 * alpha;
   ctx.beginPath();
   ctx.moveTo(tip.x, tip.y);
   ctx.lineTo(s.plot + 6, tip.y);
   ctx.stroke();
   ctx.setLineDash([]);
-  ctx.strokeStyle = `rgb(158 206 106 / ${(1 - pulse) * 0.7})`;
+  ctx.globalAlpha = (1 - pulse) * 0.7 * alpha;
   ctx.beginPath();
   ctx.arc(tip.x, tip.y, 4 + pulse * 16, 0, TAU);
   ctx.stroke();
-  ctx.shadowColor = GAIN;
+  ctx.globalAlpha = alpha;
+  ctx.shadowColor = s.tone;
   ctx.shadowBlur = 12;
   ctx.fillStyle = "#fff";
   ctx.beginPath();
@@ -219,6 +263,7 @@ function drawTip(ctx: CanvasRenderingContext2D, s: Scene, tip: Point, pulse: num
   ctx.fill();
   ctx.shadowBlur = 0;
   drawTag(ctx, s, tip.y, formatChange(tip.value), true);
+  ctx.globalAlpha = 1;
 }
 
 function drawCrosshair(ctx: CanvasRenderingContext2D, s: Scene, x: number) {
@@ -241,7 +286,7 @@ function drawCrosshair(ctx: CanvasRenderingContext2D, s: Scene, x: number) {
 export function drawFrame(ctx: CanvasRenderingContext2D, s: Scene, frame: Frame) {
   const edge = frame.reveal * s.plot;
   ctx.clearRect(0, 0, s.w, s.h);
-  drawGrid(ctx, s);
+  drawGrid(ctx, s, frame.settle);
   ctx.save();
   ctx.beginPath();
   ctx.rect(0, 0, edge, s.h);
@@ -250,6 +295,9 @@ export function drawFrame(ctx: CanvasRenderingContext2D, s: Scene, frame: Frame)
   drawHighlight(ctx, s, frame);
   ctx.restore();
   if (edge <= 0) return;
-  drawTip(ctx, s, pointAt(s, edge), frame.pulse);
+  const tip = pointAt(s, edge);
+  // Mientras se traza, solo avanza la punta: la etiqueta saltaría con cada vaivén de la serie.
+  if (frame.settle < 1) drawLead(ctx, tip);
+  if (frame.settle > 0) drawTip(ctx, s, tip, frame.pulse, frame.settle);
   if (frame.pointer.on && frame.pointer.x < edge) drawCrosshair(ctx, s, frame.pointer.x);
 }

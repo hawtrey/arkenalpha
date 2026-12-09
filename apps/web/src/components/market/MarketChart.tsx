@@ -7,6 +7,7 @@ const DRAW_MS = 2200;
 const SCAN_EVERY_MS = 9000;
 const SCAN_MS = 2800;
 const PULSE_MS = 2200;
+const SETTLE_MS = 450;
 const POINTER_EASE = 0.14;
 
 const easeOut = (t: number) => 1 - (1 - t) ** 4;
@@ -19,13 +20,15 @@ function scanAt(elapsed: number) {
 }
 
 interface Props {
+  /** Serie con base 100 en el primer valor. */
+  values: readonly number[];
   /** Descripción del gráfico para lectores de pantalla. */
   label: string;
   className?: string;
 }
 
-/** Índice de ejemplo en puntos que sube; reacciona al puntero con una cruceta. */
-export function MarketChart({ label, className }: Props) {
+/** Serie de un índice en variación desde el inicio; reacciona al puntero con una cruceta. */
+export function MarketChart({ values, label, className }: Props) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const reduced = useReducedMotion() ?? false;
 
@@ -52,6 +55,7 @@ export function MarketChart({ label, className }: Props) {
         scan: reduced ? null : scanAt(elapsed),
         pointer: eased,
         pulse: reduced ? 1 : (elapsed % PULSE_MS) / PULSE_MS,
+        settle: reduced ? 1 : Math.min(1, Math.max(0, (elapsed - DRAW_MS) / SETTLE_MS)),
       });
     };
     const loop = (now: number) => {
@@ -68,7 +72,7 @@ export function MarketChart({ label, className }: Props) {
       element.width = Math.ceil(w * ratio);
       element.height = Math.ceil(h * ratio);
       ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
-      scene = createScene(w, h, ratio);
+      scene = createScene(w, h, ratio, values);
       request();
     };
     const move = (event: PointerEvent) => {
@@ -103,7 +107,7 @@ export function MarketChart({ label, className }: Props) {
       window.removeEventListener("pointermove", move);
       document.documentElement.removeEventListener("pointerleave", leave);
     };
-  }, [reduced]);
+  }, [reduced, values]);
 
   return <canvas ref={canvas} role="img" aria-label={label} className={cn("block", className)} />;
 }

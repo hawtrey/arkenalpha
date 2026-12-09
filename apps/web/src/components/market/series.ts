@@ -17,7 +17,8 @@ const NOISE = 1.3;
 const REVERT = 0.86;
 const SETTLE = 25;
 
-const SERIES_START = 100;
+/** Base de las series: 100 es el primer valor y cada punto más es un 1 % de variación. */
+export const SERIES_START = 100;
 
 function mulberry32(seed: number) {
   let state = seed >>> 0;

@@ -1,5 +1,6 @@
 import { AnimatePresence, m } from "motion/react";
 import { type MouseEvent, useState } from "react";
+import { MARKET_CHART } from "@/components/market/chart-data";
 import { MarketChart } from "@/components/market/MarketChart";
 import { Button } from "@/components/ui/button";
 import { BRAND } from "@/lib/brand";
@@ -64,11 +65,12 @@ function MarketPane({ home }: { home: string }) {
         </p>
       </div>
       <MarketChart
-        label="Gráfico de ejemplo de un índice que sube un 41,3 % con una corrección a mitad de camino"
+        values={MARKET_CHART.values}
+        label={MARKET_CHART.label}
         className="absolute inset-x-0 bottom-0 -z-10 h-full w-full lg:h-[68%]"
       />
       <p className="absolute bottom-4 left-6 hidden rounded-md bg-night/80 px-2 py-1 text-xs text-dim backdrop-blur-sm lg:left-10 lg:block">
-        Índice de ejemplo, no son datos reales.
+        {MARKET_CHART.caption}
       </p>
     </div>
   );

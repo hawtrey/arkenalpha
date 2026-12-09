@@ -1,3 +1,4 @@
+import { MARKET_CHART } from "@/components/market/chart-data";
 import { MarketChart } from "@/components/market/MarketChart";
 import { Button } from "@/components/ui/button";
 import { DownloadButton } from "./DownloadButton";
@@ -35,11 +36,12 @@ export function Hero({ onCreateAccount, onOpenAccount }: Props) {
         </div>
       </section>
       <MarketChart
-        label="Gráfico de ejemplo de un índice que sube un 41,3 % con una corrección a mitad de camino"
+        values={MARKET_CHART.values}
+        label={MARKET_CHART.label}
         className="-z-10 mt-6 h-80 w-full lg:absolute lg:inset-y-0 lg:right-0 lg:mt-0 lg:h-full lg:w-[70%] lg:[mask-image:linear-gradient(to_right,transparent,black_35%)]"
       />
       <p className="px-6 pb-6 text-right text-xs text-dim lg:absolute lg:bottom-5 lg:right-24 lg:p-0">
-        Índice de ejemplo, no son datos reales.
+        {MARKET_CHART.caption}
       </p>
     </div>
   );
