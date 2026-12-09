@@ -1,4 +1,5 @@
-import { BRAND } from "@/lib/brand";
+import { GitHubIcon } from "@/components/brand-icons";
+import { BRAND, REPO_URL } from "@/lib/brand";
 
 interface Props {
   links: readonly { href: string; label: string }[];
@@ -15,6 +16,15 @@ export function SiteFooter({ links }: Props) {
           </a>
         ))}
       </nav>
+      <a
+        href={REPO_URL}
+        target="_blank"
+        rel="noreferrer"
+        className="mx-auto mb-4 flex w-fit items-center gap-2 rounded-lg transition-colors hover:text-ink"
+      >
+        <GitHubIcon />
+        Código en GitHub
+      </a>
       <p className="text-center">
         {BRAND} es una herramienta de análisis, no asesoramiento financiero. Versión de prueba.
       </p>

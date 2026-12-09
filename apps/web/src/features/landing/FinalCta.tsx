@@ -1,5 +1,5 @@
-import { Button, buttonVariants } from "@/components/ui/button";
-import { DOWNLOAD_URL } from "@/lib/brand";
+import { Button } from "@/components/ui/button";
+import { DownloadButton } from "./DownloadButton";
 
 interface Props {
   onCreateAccount?: () => void;
@@ -27,14 +27,7 @@ export function FinalCta({ onCreateAccount, onOpenAccount }: Props) {
         >
           {onOpenAccount ? "Ir a mi panel" : "Crear cuenta"}
         </Button>
-        <a
-          href={DOWNLOAD_URL}
-          target="_blank"
-          rel="noreferrer"
-          className={buttonVariants({ size: "lg", variant: "outline" })}
-        >
-          Descargar para Windows
-        </a>
+        <DownloadButton size="lg" variant="outline" />
       </div>
     </section>
   );

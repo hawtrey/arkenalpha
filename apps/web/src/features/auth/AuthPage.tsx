@@ -67,7 +67,7 @@ function MarketPane({ home }: { home: string }) {
         label="Gráfico de ejemplo de un índice que sube un 41,3 % con una corrección a mitad de camino"
         className="absolute inset-x-0 bottom-0 -z-10 h-full w-full lg:h-[68%]"
       />
-      <p className="absolute bottom-4 left-6 hidden text-xs text-dim lg:left-10 lg:block">
+      <p className="absolute bottom-4 left-6 hidden rounded-md bg-night/80 px-2 py-1 text-xs text-dim backdrop-blur-sm lg:left-10 lg:block">
         Índice de ejemplo, no son datos reales.
       </p>
     </div>

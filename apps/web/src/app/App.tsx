@@ -130,7 +130,9 @@ function Pages() {
           />
         }
       />
-      <main>{page()}</main>
+      <main id="contenido" tabIndex={-1} className="outline-none">
+        {page()}
+      </main>
       <SiteFooter links={LEGAL_LINKS} />
     </>
   );
