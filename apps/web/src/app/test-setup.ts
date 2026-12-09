@@ -18,4 +18,10 @@ vi.stubGlobal("matchMedia", (query: string) => ({
   removeListener: () => {},
 }));
 
+// jsdom no dibuja canvas: el fondo animado del registro queda sin contexto.
+vi.spyOn(HTMLCanvasElement.prototype, "getContext").mockReturnValue(null);
+
+// cmdk desplaza el elemento seleccionado; jsdom no lo implementa.
+Element.prototype.scrollIntoView = () => {};
+
 afterEach(cleanup);

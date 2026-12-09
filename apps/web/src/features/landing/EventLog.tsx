@@ -70,11 +70,11 @@ export function EventLog() {
   return (
     <section
       id="que-pasa"
-      className="mx-auto grid max-w-6xl gap-12 px-6 py-24 lg:grid-cols-[5fr_7fr]"
+      className="mx-auto grid max-w-6xl gap-12 px-6 pb-24 pt-14 lg:grid-cols-[5fr_7fr]"
     >
       <div className="max-w-md">
-        <h2 className="text-3xl font-semibold tracking-tight text-white sm:text-4xl">
-          Qué pasa mientras no miras
+        <h2 className="text-2xl font-semibold tracking-tight text-white">
+          Un ejemplo: mientras no miras
         </h2>
         <p className="mt-5 leading-relaxed text-dim">
           El agente sigue cada tesis, reacciona a lo que ocurre y te lo cuenta en orden. Nada se

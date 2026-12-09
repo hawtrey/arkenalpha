@@ -36,10 +36,15 @@ gitGraph
 
 ## Estado
 
-Hoy el repositorio contiene la **web de presentación** y las **cuentas de usuario**, publicadas en
+Hoy el repositorio contiene la **web** y las **cuentas de usuario**, publicadas en
 [arkenalpha.ivamba1998.workers.dev](https://arkenalpha.ivamba1998.workers.dev) (Cloudflare) sobre una base
-de datos Supabase en producción, con seguridad por filas, pruebas y copias de seguridad. El resto del
-producto descrito arriba está en desarrollo.
+de datos Supabase en producción, con seguridad por filas, pruebas y copias de seguridad.
+
+- **Portada:** globo de mercados, vista previa de la app, flujo de uso y preguntas frecuentes.
+- **Acceso:** registro propio en `/registro` con correo, Google o GitHub; páginas de términos y privacidad (borrador).
+- **Panel** (`/panel`, solo con sesión): resumen, mercado, economía, tesis, descargas y cuenta, con ⌘K y datos de ejemplo.
+
+El resto del producto descrito arriba, la app de escritorio, está en desarrollo.
 
 ## Empezar
 

@@ -32,7 +32,7 @@ export const MODES: Record<AuthMode, ModeConfig> = {
   },
   "sign-up": {
     title: "Crear cuenta",
-    action: "Registrarme",
+    action: "Crear cuenta",
     fields: ["email", "password"],
     done: "Revisa tu correo para confirmar la cuenta.",
     submit: (values) =>

@@ -1,5 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import { expect, test, vi } from "vitest";
+import { DOWNLOAD_URL } from "@/lib/brand";
 import App from "./App";
 
 // Sin Supabase configurado, la web debe seguir funcionando.
@@ -14,16 +15,14 @@ test("la portada muestra el titular, la marca y el pie", () => {
 
 test("los botones sin función aún están desactivados y anunciados", () => {
   render(<App />);
-  const pending = [
-    /Entrar/,
-    /Crear cuenta/,
-    /Descargar para Windows/,
-    /Conectar ChatGPT/,
-    /Conectar Claude/,
-    /Ver créditos/,
-  ];
+  const pending = [/Entrar/, /Crear cuenta/, /Conectar ChatGPT/, /Conectar Claude/, /Ver créditos/];
   for (const name of pending) {
-    expect(screen.getByRole<HTMLButtonElement>("button", { name }).disabled).toBe(true);
+    for (const button of screen.getAllByRole<HTMLButtonElement>("button", { name })) {
+      expect(button.disabled).toBe(true);
+    }
+  }
+  for (const link of screen.getAllByRole("link", { name: "Descargar para Windows" })) {
+    expect(link.getAttribute("href")).toBe(DOWNLOAD_URL);
   }
   expect(screen.getAllByText(/Próximamente/).length).toBeGreaterThan(0);
   expect(screen.getByRole<HTMLButtonElement>("button", { name: "Aprobar" }).disabled).toBe(false);

@@ -12,9 +12,11 @@ async function fillCredentials(page: Page, email: string, password: string) {
 
 async function register(page: Page, email: string) {
   await page.goto("/");
-  await page.getByRole("button", { name: "Crear cuenta" }).click();
+  await page.getByRole("button", { name: "Crear cuenta" }).first().click();
+  await expect(page).toHaveURL(/\/registro$/);
+  await page.getByRole("button", { name: "Continuar con correo" }).click();
   await fillCredentials(page, email, PASSWORD);
-  await page.getByRole("button", { name: "Registrarme" }).click();
+  await page.getByRole("button", { name: "Crear cuenta" }).click();
   await expect(page.getByText("Revisa tu correo")).toBeVisible();
   await page.goto(await verificationLink(email));
   await expect(page.getByText(email)).toBeVisible();

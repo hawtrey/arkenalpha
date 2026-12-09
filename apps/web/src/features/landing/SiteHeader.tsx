@@ -2,8 +2,9 @@ import type { ReactNode } from "react";
 import { BRAND } from "@/lib/brand";
 
 const LINKS = [
-  { href: "#que-pasa", label: "Qué hace" },
-  { href: "#conecta", label: "Conecta tu IA" },
+  { href: "/#como-funciona", label: "Cómo funciona" },
+  { href: "/#conecta", label: "Conecta tu IA" },
+  { href: "/#preguntas", label: "Preguntas" },
 ] as const;
 
 export function SiteHeader({ account }: { account: ReactNode }) {

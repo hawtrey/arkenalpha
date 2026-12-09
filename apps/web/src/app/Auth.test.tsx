@@ -1,5 +1,6 @@
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { beforeEach, expect, test, vi } from "vitest";
+import { DOWNLOAD_URL } from "@/lib/brand";
 
 const auth = vi.hoisted(() => ({
   getSession: vi.fn(),
@@ -20,6 +21,7 @@ beforeEach(() => {
   vi.resetAllMocks();
   auth.getSession.mockResolvedValue({ data: { session: null } });
   auth.onAuthStateChange.mockReturnValue({ data: { subscription: { unsubscribe: vi.fn() } } });
+  window.history.replaceState(null, "", "/");
 });
 
 function fill(label: string, value: string) {
@@ -29,10 +31,15 @@ function fill(label: string, value: string) {
 test("crear cuenta registra y pide confirmar el correo", async () => {
   auth.signUp.mockResolvedValue({ error: null });
   render(<App />);
-  fireEvent.click(await screen.findByRole("button", { name: "Crear cuenta" }));
+  fireEvent.click(
+    (await screen.findAllByRole("button", { name: "Crear cuenta" }))[0] as HTMLElement,
+  );
+  expect(window.location.pathname).toBe("/registro");
+  fireEvent.click(await screen.findByRole("button", { name: "Continuar con correo" }));
+  await screen.findByLabelText("Correo");
   fill("Correo", "ana@example.test");
   fill("Contraseña", "clave-segura-123");
-  fireEvent.click(screen.getByRole("button", { name: "Registrarme" }));
+  fireEvent.click(screen.getByRole("button", { name: "Crear cuenta" }));
   await screen.findByText(/Revisa tu correo/);
   expect(auth.signUp).toHaveBeenCalledWith({
     email: "ana@example.test",
@@ -82,6 +89,80 @@ test("continuar con Google inicia el flujo OAuth hacia la web", async () => {
       options: { redirectTo: window.location.origin },
     }),
   );
+});
+
+test("la página de registro ofrece Google, GitHub y enlaza los términos", async () => {
+  auth.signInWithOAuth.mockResolvedValue({ error: null });
+  window.history.replaceState(null, "", "/registro");
+  render(<App />);
+  fireEvent.click(await screen.findByRole("button", { name: "Continuar con GitHub" }));
+  await waitFor(() =>
+    expect(auth.signInWithOAuth).toHaveBeenCalledWith({
+      provider: "github",
+      options: { redirectTo: window.location.origin },
+    }),
+  );
+  const hrefs = (name: string) =>
+    screen.getAllByRole("link", { name }).map((link) => link.getAttribute("href"));
+  expect(hrefs("Términos de uso")).toEqual(["/terminos"]);
+  expect(hrefs("Política de privacidad")).toEqual(["/privacidad"]);
+});
+
+test("con sesión, /registro vuelve a la portada", async () => {
+  auth.getSession.mockResolvedValue({ data: { session: { user: { email: "ana@example.test" } } } });
+  window.history.replaceState(null, "", "/registro");
+  render(<App />);
+  await screen.findByText("ana@example.test");
+  await waitFor(() => expect(window.location.pathname).toBe("/"));
+});
+
+test("el panel tiene pestañas y la de Descargas enlaza al instalador", async () => {
+  auth.getSession.mockResolvedValue({
+    data: {
+      session: { user: { email: "ana@example.test", app_metadata: { provider: "github" } } },
+    },
+  });
+  window.history.replaceState(null, "", "/panel");
+  render(<App />);
+  const nav = await screen.findByRole("navigation", { name: "Panel" });
+  expect(nav.textContent).toBe("ResumenMercadoEconomíaTesisDescargasCuenta");
+  fireEvent.click(screen.getByRole("link", { name: "Descargas" }));
+  expect(window.location.pathname).toBe("/panel/descargas");
+  expect(screen.getByRole("link", { name: "Descargar para Windows" }).getAttribute("href")).toBe(
+    DOWNLOAD_URL,
+  );
+  fireEvent.click(screen.getByRole("link", { name: "Cuenta" }));
+  expect(screen.getByText("GitHub")).toBeTruthy();
+});
+
+const SESSION = {
+  data: { session: { user: { email: "ana@example.test", app_metadata: { provider: "email" } } } },
+};
+
+test("Ctrl K abre la paleta y permite saltar a otra sección", async () => {
+  auth.getSession.mockResolvedValue(SESSION);
+  window.history.replaceState(null, "", "/panel");
+  render(<App />);
+  await screen.findByRole("navigation", { name: "Panel" });
+  fireEvent.keyDown(window, { key: "k", ctrlKey: true });
+  fireEvent.click(await screen.findByRole("option", { name: "Mercado" }));
+  expect(window.location.pathname).toBe("/panel/mercado");
+});
+
+test("la lista de seguimiento se ordena al pulsar una columna", async () => {
+  auth.getSession.mockResolvedValue(SESSION);
+  window.history.replaceState(null, "", "/panel/mercado");
+  render(<App />);
+  const firstRow = async () => (await screen.findAllByRole("rowheader"))[0]?.textContent ?? "";
+  expect(await firstRow()).toContain("NVDA");
+  fireEvent.click(screen.getByRole("button", { name: /Valor/ }));
+  expect(await firstRow()).toContain("ASML");
+});
+
+test("sin sesión, el panel vuelve a la portada", async () => {
+  window.history.replaceState(null, "", "/panel/mercado");
+  render(<App />);
+  await waitFor(() => expect(window.location.pathname).toBe("/"));
 });
 
 test("entrar con enlace envía el correo sin crear cuentas nuevas", async () => {
