@@ -15,7 +15,8 @@
     "lint": "biome check .",
     "knip": "knip",
     "check": "biome check --error-on-warnings . && turbo run typecheck test build && knip",
-    "prepare": "lefthook install"
+    "prepare": "lefthook install",
+    "gen": "node scripts/new-package.mjs"
   },
   "devDependencies": {
     "@biomejs/biome": "^2.6.10",

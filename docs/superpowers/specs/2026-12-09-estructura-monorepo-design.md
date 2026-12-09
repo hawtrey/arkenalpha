@@ -55,7 +55,6 @@ LICENSE
 README.md
 biome.json
 commitlint.config.js
-.dependency-cruiser.cjs
 knip.json
 lefthook.yml
 package.json
@@ -85,8 +84,8 @@ Dependencias permitidas, en un solo sentido: `app` → `features` → `component
 - Una aplicación no importa de otra; lo común pasa a `packages/`.
 - Algo se mueve a `packages/` cuando lo usa una segunda aplicación, no antes.
 
-Estas reglas se comprueban con dependency-cruiser. Las aplicaciones y paquetes nuevos se
-crean con `pnpm gen` (generador de Turborepo), para que todos salgan con la misma forma.
+Estas reglas las comprueba Biome (ver `docs/decisiones/0001-monorepo.md`). Las aplicaciones y paquetes nuevos se
+crean con `pnpm gen` (`scripts/new-package.mjs`), para que todos salgan con la misma forma.
 
 ## Documentación
 
