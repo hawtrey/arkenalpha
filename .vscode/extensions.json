@@ -1,8 +1,6 @@
 {
   "recommendations": [
     "biomejs.biome",
-    "charliermarsh.ruff",
-    "ms-python.python",
     "bradlc.vscode-tailwindcss",
     "usernamehw.errorlens",
     "editorconfig.editorconfig"

@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="web/public/logo.svg" alt="Logo de ArkenAlpha" width="200">
+  <img src="apps/web/public/logo.svg" alt="Logo de ArkenAlpha" width="200">
 </p>
 
 <h1 align="center">ArkenAlpha</h1>
