@@ -22,7 +22,7 @@ pnpm dev
 | `pnpm check`        | Todo lo anterior: es lo que ejecuta GitHub                        |
 | `pnpm gen <nombre>` | Crea un paquete en `packages/`                                    |
 | `pnpm ship`         | Desde tu rama: comprueba, sube y abre el PR con fusión automática |
-| `pnpm brand`        | Rehace el banner del README con el S&P 500 real del último año    |
+| `pnpm brand`        | Rehace el banner y la imagen para compartir con el S&P 500 real   |
 | `pnpm estado`       | Tareas del tablero y PR abiertos (Claude lo lee al empezar)       |
 
 ## Flujo

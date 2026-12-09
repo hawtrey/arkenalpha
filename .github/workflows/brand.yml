@@ -1,6 +1,7 @@
 name: Banner
 
-# Al publicar una versión, rehace el banner del README con el S&P 500 real y abre un PR con él.
+# Al publicar una versión, rehace el banner del README y la vista previa al compartir la web
+# con el S&P 500 real y abre un PR con ellos.
 # No se ejecuta mientras la facturación de GitHub bloquee Actions. Abrir el PR requiere activar
 # «Allow GitHub Actions to create and approve pull requests» en Settings → Actions.
 on:
@@ -36,12 +37,12 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           RELEASE: ${{ github.event.release.tag_name || 'a mano' }}
         run: |
-          git diff --quiet -- assets/brand && exit 0
+          git diff --quiet -- assets/brand apps/web/public/og.png && exit 0
           branch="chore/banner-$(date -u +%Y-%m-%d)"
           git switch -c "$branch"
           git -c user.name="github-actions[bot]" \
             -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
-            commit -m "chore: banner con el s&p 500 al último cierre" -- assets/brand
+            commit -m "chore: banner con el s&p 500 al último cierre" -- assets/brand apps/web/public/og.png
           git push --force -u origin "$branch"
           gh pr view "$branch" > /dev/null 2>&1 || gh pr create --base main --head "$branch" \
             --title "chore: banner con el s&p 500 al último cierre" \
