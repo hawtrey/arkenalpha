@@ -50,6 +50,23 @@ psql "postgresql://postgres:postgres@127.0.0.1:54322/postgres" -f <fecha>-datos.
 - **Migración errónea sin datos afectados:** nueva migración que la deshaga.
 - **Datos dañados:** restaurar la copia previa y revisar qué falló antes de repetir.
 
+## Seguridad aplicada
+
+- Seguridad por filas y permisos explícitos en toda tabla, con pruebas (`supabase/tests/`).
+- Un objeto nuevo nace sin permisos para `anon` ni `authenticated` (migración `hardening`).
+- Las funciones con privilegios elevados no se pueden llamar desde la API y fijan su `search_path`.
+- La API solo expone el esquema `public` (GraphQL cerrado).
+- Cuentas: contraseña de 10 o más con letras y números, confirmación de correo, cambio de
+  contraseña con sesión reciente, enlaces de 30 minutos y flujo PKCE.
+- Cabeceras de seguridad en `apps/web/public/_headers` (CSP, HSTS, etc.).
+- `pnpm audit:deps` revisa las dependencias en busca de vulnerabilidades conocidas.
+
+## Problemas conocidos
+
+- **`pnpm db:start` falla con "postgrest ... not found" tras enlazar el proyecto:** la CLI
+  copia a `supabase/.temp/` las versiones del proyecto remoto. Borrar `supabase/.temp/rest-version`
+  (es una caché local, ignorada por git).
+
 ## Límites del plan gratuito (verificar los vigentes antes de lanzar)
 
 - 500 MB de base de datos y 5 GB de tráfico saliente por proyecto; dos proyectos gratuitos.
