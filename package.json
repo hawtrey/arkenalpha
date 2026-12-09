@@ -14,11 +14,15 @@
     "typecheck": "turbo run typecheck",
     "lint": "biome check .",
     "knip": "knip",
-    "check": "biome check --error-on-warnings . && turbo run typecheck test build && knip"
+    "check": "biome check --error-on-warnings . && turbo run typecheck test build && knip",
+    "prepare": "lefthook install"
   },
   "devDependencies": {
     "@biomejs/biome": "^2.6.10",
+    "@commitlint/cli": "^21.3.0",
+    "@commitlint/config-conventional": "^21.3.0",
     "knip": "^6.53.0",
+    "lefthook": "^2.3.2",
     "turbo": "^2.11.14"
   }
 }
