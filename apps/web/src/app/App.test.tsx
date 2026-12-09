@@ -92,3 +92,11 @@ test("el primer elemento enfocable salta al contenido principal", () => {
   expect(skip.getAttribute("href")).toBe("#contenido");
   expect(screen.getByRole("main").id).toBe("contenido");
 });
+
+test("una dirección que no existe muestra la página no encontrada", () => {
+  window.history.replaceState(null, "", "/no-existe");
+  render(<App />);
+  expect(screen.getByRole("heading", { level: 1 }).textContent).toBe("Esta página no existe");
+  expect(screen.getByRole("link", { name: "Volver a la portada" }).getAttribute("href")).toBe("/");
+  window.history.replaceState(null, "", "/");
+});

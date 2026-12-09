@@ -11,6 +11,7 @@ import { Faq } from "@/features/landing/Faq";
 import { FinalCta } from "@/features/landing/FinalCta";
 import { Hero } from "@/features/landing/Hero";
 import { HowItWorks } from "@/features/landing/HowItWorks";
+import { NotFound } from "@/features/landing/NotFound";
 import { SiteFooter } from "@/features/landing/SiteFooter";
 import { SiteHeader } from "@/features/landing/SiteHeader";
 import { ROUTES, usePath } from "./route";
@@ -101,6 +102,7 @@ function Pages() {
   function page() {
     if (path === ROUTES.terms) return <TermsPage />;
     if (path === ROUTES.privacy) return <PrivacyPage />;
+    if (path !== ROUTES.home) return <NotFound homeHref={ROUTES.home} />;
     const onCreateAccount = auth.available && !signedIn ? () => navigate(ROUTES.signUp) : undefined;
     const onOpenAccount = signedIn ? () => navigate(ROUTES.dashboard) : undefined;
     return (

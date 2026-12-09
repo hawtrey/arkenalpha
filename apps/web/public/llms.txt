@@ -1,6 +1,6 @@
 # ArkenAlpha
 
-> App de escritorio para Windows que guarda tus tesis de inversión como ramas, vigila el mercado mientras no estás y propone el siguiente paso. Tú apruebas cada orden. Versión de prueba; no es asesoramiento financiero.
+> App de escritorio para Windows que guarda por qué compras cada posición, vigila el mercado mientras no estás y propone el siguiente paso. Tú apruebas cada orden. Versión de prueba; no es asesoramiento financiero.
 
 ## Páginas
 

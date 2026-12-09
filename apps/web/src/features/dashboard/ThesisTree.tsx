@@ -95,8 +95,8 @@ export function ThesisTree({ theses }: { theses: readonly Thesis[] }) {
 
   return (
     <Section
-      title="Árbol de tesis"
-      hint="Cada rama nace el día que abres una tesis. Por encima del tronco rinde más que tu cartera; por debajo, menos."
+      title="Rendimiento de tus tesis"
+      hint="Cada línea empieza el día que abres una tesis. Por encima de la línea de tu cartera rinde más que ella; por debajo, menos."
       aside={legend}
     >
       <svg
