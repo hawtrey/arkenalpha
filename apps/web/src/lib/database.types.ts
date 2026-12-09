@@ -45,6 +45,163 @@ export type Database = {
         };
         Relationships: [];
       };
+      proposals: {
+        Row: {
+          action: string;
+          created_at: string;
+          decided_at: string | null;
+          expires_at: string | null;
+          id: string;
+          rationale: string;
+          status: Database["public"]["Enums"]["proposal_status"];
+          thesis_id: string;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          action: string;
+          created_at?: string;
+          decided_at?: string | null;
+          expires_at?: string | null;
+          id?: string;
+          rationale?: string;
+          status?: Database["public"]["Enums"]["proposal_status"];
+          thesis_id: string;
+          user_id: string;
+        };
+        Update: {
+          action?: string;
+          created_at?: string;
+          decided_at?: string | null;
+          expires_at?: string | null;
+          id?: string;
+          rationale?: string;
+          status?: Database["public"]["Enums"]["proposal_status"];
+          thesis_id?: string;
+          user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "proposals_thesis_id_user_id_fkey";
+            columns: ["thesis_id", "user_id"];
+            isOneToOne: false;
+            referencedRelation: "theses";
+            referencedColumns: ["id", "user_id"];
+          },
+        ];
+      };
+      theses: {
+        Row: {
+          body: string;
+          created_at: string;
+          exit_conditions: string;
+          id: string;
+          review_at: string | null;
+          status: Database["public"]["Enums"]["thesis_status"];
+          symbol: string;
+          title: string;
+          updated_at: string;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          body?: string;
+          created_at?: string;
+          exit_conditions?: string;
+          id?: string;
+          review_at?: string | null;
+          status?: Database["public"]["Enums"]["thesis_status"];
+          symbol: string;
+          title: string;
+          updated_at?: string;
+          user_id?: string;
+        };
+        Update: {
+          body?: string;
+          created_at?: string;
+          exit_conditions?: string;
+          id?: string;
+          review_at?: string | null;
+          status?: Database["public"]["Enums"]["thesis_status"];
+          symbol?: string;
+          title?: string;
+          updated_at?: string;
+          user_id?: string;
+        };
+        Relationships: [];
+      };
+      thesis_events: {
+        Row: {
+          created_at: string;
+          id: string;
+          kind: Database["public"]["Enums"]["event_kind"];
+          message: string;
+          thesis_id: string;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          id?: string;
+          kind: Database["public"]["Enums"]["event_kind"];
+          message: string;
+          thesis_id: string;
+          user_id?: string;
+        };
+        Update: {
+          created_at?: string;
+          id?: string;
+          kind?: Database["public"]["Enums"]["event_kind"];
+          message?: string;
+          thesis_id?: string;
+          user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "thesis_events_thesis_id_user_id_fkey";
+            columns: ["thesis_id", "user_id"];
+            isOneToOne: false;
+            referencedRelation: "theses";
+            referencedColumns: ["id", "user_id"];
+          },
+        ];
+      };
+      thesis_revisions: {
+        Row: {
+          body: string;
+          created_at: string;
+          exit_conditions: string;
+          id: string;
+          thesis_id: string;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          body: string;
+          created_at?: string;
+          exit_conditions?: string;
+          id?: string;
+          thesis_id: string;
+          user_id: string;
+        };
+        Update: {
+          body?: string;
+          created_at?: string;
+          exit_conditions?: string;
+          id?: string;
+          thesis_id?: string;
+          user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "thesis_revisions_thesis_id_user_id_fkey";
+            columns: ["thesis_id", "user_id"];
+            isOneToOne: false;
+            referencedRelation: "theses";
+            referencedColumns: ["id", "user_id"];
+          },
+        ];
+      };
     };
     Views: {
       [_ in never]: never;
@@ -53,7 +210,9 @@ export type Database = {
       [_ in never]: never;
     };
     Enums: {
-      [_ in never]: never;
+      event_kind: "note" | "alert" | "market" | "agent";
+      proposal_status: "pending" | "approved" | "rejected" | "expired";
+      thesis_status: "open" | "closed";
     };
     CompositeTypes: {
       [_ in never]: never;
@@ -171,6 +330,10 @@ export const Constants = {
     Enums: {},
   },
   public: {
-    Enums: {},
+    Enums: {
+      event_kind: ["note", "alert", "market", "agent"],
+      proposal_status: ["pending", "approved", "rejected", "expired"],
+      thesis_status: ["open", "closed"],
+    },
   },
 } as const;

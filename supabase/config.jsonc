@@ -494,5 +494,18 @@
       // and column/key alignment. Set to "null" to emit raw, unformatted SQL.
       // "format_options": "{\"keywordCase\":\"upper\",\"indent\":2,\"maxWidth\":180,\"commaStyle\":\"trailing\"}",
     }
+  },
+
+  // Producción (proyecto ArkenAlpha). Lo que no se declara aquí se toma de la configuración local.
+  // Se mantienen los valores seguros de producción; la local relaja límites para desarrollar.
+  "remotes": {
+    "production": {
+      "project_id": "ctowwbhzhsdlupwsxbig",
+      "auth": {
+        "email": { "max_frequency": "1m0s", "otp_length": 8 },
+        "mfa": { "totp": { "enroll_enabled": true, "verify_enabled": true } },
+        "sms": { "enable_confirmations": true }
+      }
+    }
   }
 }
