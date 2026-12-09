@@ -1,4 +1,4 @@
-import { type FormEvent, useState } from "react";
+import { type FormEvent, useId, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { errorMessage, FALLBACK_ERROR } from "./messages";
@@ -9,9 +9,45 @@ const FIELDS = {
   password: { label: "Contraseña", type: "password", empty: "Escribe tu contraseña." },
 } as const;
 
-function autoComplete(field: keyof typeof FIELDS, mode: AuthMode) {
+type FieldName = keyof typeof FIELDS;
+
+function autoComplete(field: FieldName, mode: AuthMode) {
   if (field === "email") return "email";
   return mode === "sign-in" ? "current-password" : "new-password";
+}
+
+interface FieldProps {
+  id: string;
+  name: FieldName;
+  mode: AuthMode;
+  autoFocus: boolean;
+  invalid: boolean;
+}
+
+function Field({ id, name, mode, autoFocus, invalid }: FieldProps) {
+  const errorId = `${id}-error`;
+  return (
+    <div>
+      <label htmlFor={id} className="block text-sm text-dim">
+        {FIELDS[name].label}
+      </label>
+      <Input
+        id={id}
+        name={name}
+        type={FIELDS[name].type}
+        autoComplete={autoComplete(name, mode)}
+        autoFocus={autoFocus}
+        aria-invalid={invalid}
+        aria-describedby={invalid ? errorId : undefined}
+        className="mt-1.5 h-11 text-ink"
+      />
+      {invalid && (
+        <p id={errorId} role="alert" className="mt-1.5 text-sm text-b-red">
+          {FIELDS[name].empty}
+        </p>
+      )}
+    </div>
+  );
 }
 
 interface Props {
@@ -22,8 +58,9 @@ interface Props {
 
 export function EmailForm({ mode, onDone }: Props) {
   const config = MODES[mode];
+  const formId = useId();
   const [error, setError] = useState("");
-  const [missing, setMissing] = useState<readonly string[]>([]);
+  const [missing, setMissing] = useState<readonly FieldName[]>([]);
   const [busy, setBusy] = useState(false);
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
@@ -31,7 +68,11 @@ export function EmailForm({ mode, onDone }: Props) {
     const data = new FormData(event.currentTarget);
     const empty = config.fields.filter((name) => !String(data.get(name) ?? "").trim());
     setMissing(empty);
-    if (empty.length > 0) return;
+    const [firstEmpty] = empty;
+    if (firstEmpty) {
+      document.getElementById(`${formId}-${firstEmpty}`)?.focus();
+      return;
+    }
     setBusy(true);
     setError("");
     try {
@@ -52,23 +93,14 @@ export function EmailForm({ mode, onDone }: Props) {
   return (
     <form onSubmit={handleSubmit} noValidate className="space-y-4">
       {config.fields.map((name, index) => (
-        <label key={name} htmlFor={`auth-${name}`} className="block text-sm text-dim">
-          {FIELDS[name].label}
-          <Input
-            id={`auth-${name}`}
-            name={name}
-            type={FIELDS[name].type}
-            autoComplete={autoComplete(name, mode)}
-            autoFocus={index === 0}
-            aria-invalid={missing.includes(name)}
-            className="mt-1.5 text-ink"
-          />
-          {missing.includes(name) && (
-            <span role="alert" className="mt-1.5 block text-b-red">
-              {FIELDS[name].empty}
-            </span>
-          )}
-        </label>
+        <Field
+          key={name}
+          id={`${formId}-${name}`}
+          name={name}
+          mode={mode}
+          autoFocus={index === 0}
+          invalid={missing.includes(name)}
+        />
       ))}
       {error && (
         <p role="alert" className="text-sm text-b-red">

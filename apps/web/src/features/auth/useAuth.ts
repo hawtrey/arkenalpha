@@ -1,11 +1,10 @@
 import type { Session } from "@supabase/supabase-js";
 import { useEffect, useState } from "react";
 import { supabase } from "@/lib/supabase";
-import type { AuthMode } from "./modes";
 
 export function useAuth() {
   const [session, setSession] = useState<Session | null>(null);
-  const [mode, setMode] = useState<AuthMode | null>(null);
+  const [recovering, setRecovering] = useState(false);
   const [ready, setReady] = useState(supabase === null);
 
   useEffect(() => {
@@ -16,7 +15,7 @@ export function useAuth() {
     });
     const { data } = supabase.auth.onAuthStateChange((event, next) => {
       setSession(next);
-      if (event === "PASSWORD_RECOVERY") setMode("new-password");
+      if (event === "PASSWORD_RECOVERY") setRecovering(true);
     });
     return () => data.subscription.unsubscribe();
   }, []);
@@ -26,9 +25,9 @@ export function useAuth() {
     ready,
     email: session?.user.email ?? null,
     provider: String(session?.user.app_metadata?.provider ?? "email"),
-    mode,
-    open: setMode,
-    close: () => setMode(null),
+    /** Llegó desde el enlace para cambiar la contraseña y aún no ha guardado la nueva. */
+    recovering,
+    endRecovery: () => setRecovering(false),
     signOut: () => supabase?.auth.signOut(),
   };
 }

@@ -1,4 +1,4 @@
-const BRANCHES = [
+const THESES = [
   { name: "Semiconductores", gain: "+14,2 %", color: "var(--color-b-purple)", active: true },
   { name: "Oro como refugio", gain: "+8,4 %", color: "var(--color-b-amber)" },
   { name: "Tipos a la baja", gain: "+2,0 %", color: "var(--color-b-green)" },
@@ -71,7 +71,7 @@ export function AppPreview() {
         </div>
         <div className="grid md:grid-cols-[14rem_1fr]">
           <ul className="space-y-1 border-b border-line p-3 md:border-b-0 md:border-r">
-            {BRANCHES.map((b) => (
+            {THESES.map((b) => (
               <li
                 key={b.name}
                 className={`flex items-center gap-3 rounded-md px-3 py-2 text-sm ${"active" in b ? "bg-night text-white" : "text-dim"}`}

@@ -71,6 +71,7 @@ function Branch({ thesis, index, dim }: { thesis: Thesis; index: number; dim: bo
 
 export function ThesisTree({ theses }: { theses: readonly Thesis[] }) {
   const [active, setActive] = useState<string | null>(null);
+  const reduced = useReducedMotion();
   const legend = (
     <ul className="flex flex-wrap gap-x-1 gap-y-1 text-sm">
       {theses.map((t) => (
@@ -141,7 +142,7 @@ export function ThesisTree({ theses }: { theses: readonly Thesis[] }) {
           stroke="#d5dcff"
           strokeOpacity={0.55}
           strokeWidth={2.4}
-          initial={{ pathLength: 0 }}
+          initial={{ pathLength: reduced ? 1 : 0 }}
           animate={{ pathLength: 1 }}
           transition={{ duration: 0.9, ease: "easeOut" }}
         />

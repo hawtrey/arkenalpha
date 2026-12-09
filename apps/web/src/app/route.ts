@@ -1,7 +1,8 @@
-import { useCallback, useEffect, useState } from "react";
+import { startTransition, useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 
 export const ROUTES = {
   home: "/",
+  signIn: "/entrar",
   signUp: "/registro",
   dashboard: "/panel",
   terms: "/terminos",
@@ -10,16 +11,24 @@ export const ROUTES = {
 
 export function usePath() {
   const [path, setPath] = useState(() => window.location.pathname);
+  const scrollFor = useRef<string | null>(null);
 
   useEffect(() => {
-    const sync = () => setPath(window.location.pathname);
+    const sync = () => startTransition(() => setPath(window.location.pathname));
     window.addEventListener("popstate", sync);
     return () => window.removeEventListener("popstate", sync);
   }, []);
 
+  // Una página nueva empieza arriba; atrás y adelante conservan la posición del navegador.
+  useLayoutEffect(() => {
+    if (scrollFor.current === path) window.scrollTo({ top: 0, behavior: "instant" });
+    scrollFor.current = null;
+  }, [path]);
+
   const navigate = useCallback((to: string, replace = false) => {
     window.history[replace ? "replaceState" : "pushState"](null, "", to);
-    setPath(to);
+    scrollFor.current = replace ? null : to;
+    startTransition(() => setPath(to));
   }, []);
 
   return [path, navigate] as const;

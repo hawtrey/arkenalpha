@@ -100,7 +100,8 @@ export function Dashboard({ path, email, provider, homeHref, onNavigate, onSignO
             </h1>
             {tab.id === "resumen" && (
               <p className="mt-1 text-dim">
-                Tienes {open} tesis abiertas y {STEPS.length} cosas pendientes.
+                Tienes {open} {open === 1 ? "tesis abierta" : "tesis abiertas"} y {STEPS.length}{" "}
+                cosas pendientes.
               </p>
             )}
           </div>

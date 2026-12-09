@@ -1,6 +1,6 @@
 import createGlobe, { type Arc, type Marker } from "cobe";
 import { useReducedMotion } from "motion/react";
-import { type CSSProperties, useEffect, useRef } from "react";
+import { type CSSProperties, type RefObject, useEffect, useRef } from "react";
 
 type Rgb = [number, number, number];
 
@@ -82,10 +82,28 @@ function arcsAt(seconds: number, still: boolean): Arc[] {
   });
 }
 
+function useOnScreen(target: RefObject<Element | null>) {
+  const onScreen = useRef(true);
+  useEffect(() => {
+    const element = target.current;
+    if (!element || typeof IntersectionObserver === "undefined") return;
+    const observer = new IntersectionObserver(([entry]) => {
+      onScreen.current = entry?.isIntersecting ?? true;
+    });
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, [target]);
+  return onScreen;
+}
+
 export function MarketGlobe({ className }: { className?: string }) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const reduced = useReducedMotion();
   const drag = useRef({ active: false, x: 0, offset: 0 });
+  const onScreen = useOnScreen(canvas);
+  const release = () => {
+    drag.current = { ...drag.current, active: false };
+  };
 
   useEffect(() => {
     const element = canvas.current;
@@ -122,25 +140,26 @@ export function MarketGlobe({ className }: { className?: string }) {
     let frame = 0;
     const start = performance.now();
     const render = (now: number) => {
+      frame = requestAnimationFrame(render);
+      if (!onScreen.current) return;
       const seconds = (now - start) / 1000;
       const sway = Math.sin(seconds * SPIN_SPEED) * SPIN_SWING;
       globe.update({ phi: SPIN_BASE + sway + drag.current.offset, arcs: arcsAt(seconds, false) });
-      frame = requestAnimationFrame(render);
     };
     frame = requestAnimationFrame(render);
     return () => {
       cancelAnimationFrame(frame);
       globe.destroy();
     };
-  }, [reduced]);
+  }, [reduced, onScreen]);
 
   return (
     <div className={`relative ${className ?? ""}`}>
       <canvas
         ref={canvas}
         role="img"
-        aria-label="Globo con ramas que salen de Nueva York hacia Madrid, Fráncfort, São Paulo y Tokio"
-        className="aspect-square w-full cursor-grab opacity-0 transition-opacity duration-700 active:cursor-grabbing"
+        aria-label="Globo con líneas que unen Nueva York con Madrid, Fráncfort, São Paulo y Tokio"
+        className="aspect-square w-full cursor-grab touch-pan-y opacity-0 transition-opacity duration-700 active:cursor-grabbing"
         onPointerDown={(e) => {
           drag.current = { ...drag.current, active: true, x: e.clientX };
           e.currentTarget.setPointerCapture(e.pointerId);
@@ -154,9 +173,8 @@ export function MarketGlobe({ className }: { className?: string }) {
             offset: drag.current.offset + delta / DRAG_DAMPING,
           };
         }}
-        onPointerUp={() => {
-          drag.current = { ...drag.current, active: false };
-        }}
+        onPointerUp={release}
+        onPointerCancel={release}
       />
       {[TRUNK_MARKET, ...MARKETS].map((m) => (
         <CityLabel key={m.id} market={m} />

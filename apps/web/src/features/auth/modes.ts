@@ -13,7 +13,7 @@ interface ModeConfig {
   title: string;
   action: string;
   fields: readonly (keyof Credentials)[];
-  /** Texto que se muestra al terminar; sin él, el diálogo se cierra. */
+  /** Texto que se muestra al terminar; sin él, la página sigue su curso. */
   done?: string;
   submit: (values: Credentials) => Promise<{ error: { code?: string } | null }>;
 }
@@ -31,7 +31,7 @@ export const MODES: Record<AuthMode, ModeConfig> = {
     submit: (values) => client().signInWithPassword(values),
   },
   "sign-up": {
-    title: "Crear cuenta",
+    title: "Crea tu cuenta",
     action: "Crear cuenta",
     fields: ["email", "password"],
     done: "Revisa tu correo para confirmar la cuenta.",

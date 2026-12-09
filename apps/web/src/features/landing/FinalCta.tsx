@@ -17,7 +17,7 @@ export function FinalCta({ onCreateAccount, onOpenAccount }: Props) {
         Empieza con una tesis.
       </h2>
       <p className="relative mx-auto mt-4 max-w-md text-dim">
-        Crea tu cuenta, descarga la app y deja que cada idea tenga su rama.
+        Crea tu cuenta, descarga la app y apunta por qué compras tu primera posición.
       </p>
       <div className="relative mt-9 flex flex-wrap justify-center gap-3">
         <Button

@@ -110,6 +110,14 @@
   body {
     @apply bg-background text-foreground antialiased;
   }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -118,6 +126,8 @@
   *::after {
     /* biome-ignore lint/complexity/noImportantStyles: reduced motion debe ganar siempre */
     animation-duration: 0.01ms !important;
+    /* biome-ignore lint/complexity/noImportantStyles: reduced motion debe ganar siempre */
+    animation-iteration-count: 1 !important;
     /* biome-ignore lint/complexity/noImportantStyles: reduced motion debe ganar siempre */
     transition-duration: 0.01ms !important;
   }
@@ -147,15 +157,16 @@
 /* Haz de luz que recorre el flujo de "Cómo funciona". */
 @keyframes beam-run {
   from {
-    left: -20%;
+    transform: translateX(-100%);
   }
   to {
-    left: 100%;
+    transform: translateX(500%);
   }
 }
 .beam {
   position: absolute;
   top: 0;
+  left: 0;
   height: 100%;
   width: 20%;
   background: linear-gradient(90deg, transparent, #7aa2f7, #bb9af7, #e0af68, transparent);

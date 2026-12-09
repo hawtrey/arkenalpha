@@ -8,7 +8,9 @@ vi.mock("@/lib/supabase", () => ({ supabase: null }));
 
 test("la portada muestra el titular, la marca y el pie", () => {
   render(<App />);
-  expect(screen.getByRole("heading", { level: 1 }).textContent).toBe("Cada tesis es una rama.");
+  expect(screen.getByRole("heading", { level: 1 }).textContent).toBe(
+    "Invierte con tesis, no con impulsos.",
+  );
   expect(screen.getByRole("link", { name: "ArkenAlpha" })).toBeDefined();
   expect(screen.getByRole("contentinfo").textContent).toContain("no asesoramiento financiero");
 });

@@ -1,6 +1,7 @@
 import { motion } from "motion/react";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
+import { MarketGlobe } from "./MarketGlobe";
 
 interface LogEntry {
   time: string;
@@ -80,6 +81,7 @@ export function EventLog() {
           El agente sigue cada tesis, reacciona a lo que ocurre y te lo cuenta en orden. Nada se
           ejecuta sin que lo apruebes.
         </p>
+        <MarketGlobe className="mt-10 w-full max-w-sm max-lg:mx-auto" />
       </div>
       <ol className="relative space-y-6 before:absolute before:bottom-3 before:left-[4.73rem] before:top-2 before:w-px before:bg-line">
         {ENTRIES.map((e) => (

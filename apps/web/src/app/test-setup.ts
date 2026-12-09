@@ -18,10 +18,12 @@ vi.stubGlobal("matchMedia", (query: string) => ({
   removeListener: () => {},
 }));
 
-// jsdom no dibuja canvas: el fondo animado del registro queda sin contexto.
-vi.spyOn(HTMLCanvasElement.prototype, "getContext").mockReturnValue(null);
+// jsdom no dibuja canvas: los gráficos de mercado quedan sin contexto. No es un mock para que
+// resetAllMocks no lo deshaga.
+Object.defineProperty(HTMLCanvasElement.prototype, "getContext", { value: () => null });
 
-// cmdk desplaza el elemento seleccionado; jsdom no lo implementa.
+// cmdk desplaza el elemento seleccionado y la navegación sube al inicio; jsdom no lo implementa.
 Element.prototype.scrollIntoView = () => {};
+window.scrollTo = () => {};
 
 afterEach(cleanup);

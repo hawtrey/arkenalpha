@@ -1,10 +1,8 @@
-import { useEffect } from "react";
+import { MotionConfig } from "motion/react";
+import { lazy, Suspense, useEffect } from "react";
 import { Toaster, toast } from "sonner";
 import { AccountButton } from "@/features/auth/AccountButton";
-import { AuthDialog } from "@/features/auth/AuthDialog";
-import { SignUpPage } from "@/features/auth/SignUpPage";
 import { useAuth } from "@/features/auth/useAuth";
-import { Dashboard } from "@/features/dashboard/Dashboard";
 import { AppPreview } from "@/features/landing/AppPreview";
 import { Capabilities } from "@/features/landing/Capabilities";
 import { ConnectAI } from "@/features/landing/ConnectAI";
@@ -15,14 +13,36 @@ import { Hero } from "@/features/landing/Hero";
 import { HowItWorks } from "@/features/landing/HowItWorks";
 import { SiteFooter } from "@/features/landing/SiteFooter";
 import { SiteHeader } from "@/features/landing/SiteHeader";
-import { PrivacyPage } from "@/features/legal/PrivacyPage";
-import { TermsPage } from "@/features/legal/TermsPage";
 import { ROUTES, usePath } from "./route";
+
+const loadDashboard = () => import("@/features/dashboard/Dashboard");
+const loadAuth = () => import("@/features/auth/AuthPage");
+const Dashboard = lazy(() => loadDashboard().then((m) => ({ default: m.Dashboard })));
+const AuthPage = lazy(() => loadAuth().then((m) => ({ default: m.AuthPage })));
+const TermsPage = lazy(() =>
+  import("@/features/legal/TermsPage").then((m) => ({ default: m.TermsPage })),
+);
+const PrivacyPage = lazy(() =>
+  import("@/features/legal/PrivacyPage").then((m) => ({ default: m.PrivacyPage })),
+);
 
 const LEGAL_LINKS = [
   { href: ROUTES.terms, label: "Términos de uso" },
   { href: ROUTES.privacy, label: "Privacidad" },
 ] as const;
+
+const AUTH_LINKS = {
+  home: ROUTES.home,
+  signIn: ROUTES.signIn,
+  signUp: ROUTES.signUp,
+  terms: ROUTES.terms,
+  privacy: ROUTES.privacy,
+};
+
+function authEntry(path: string, recovering: boolean) {
+  if (recovering) return "new-password";
+  return path === ROUTES.signIn ? "sign-in" : "sign-up";
+}
 
 function Pages() {
   const auth = useAuth();
@@ -33,45 +53,47 @@ function Pages() {
     toast("Has cerrado la sesión.");
   };
   const inPanel = path === ROUTES.dashboard || path.startsWith(`${ROUTES.dashboard}/`);
+  const onAuthPage = path === ROUTES.signIn || path === ROUTES.signUp;
+  const { recovering } = auth;
 
   useEffect(() => {
-    if (path === ROUTES.signUp && signedIn) navigate(ROUTES.home, true);
+    if (recovering && path !== ROUTES.signIn) navigate(ROUTES.signIn, true);
+    else if (onAuthPage && signedIn && !recovering) navigate(ROUTES.dashboard, true);
     if (inPanel && auth.ready && !signedIn) navigate(ROUTES.home, true);
-  }, [path, inPanel, signedIn, auth.ready, navigate]);
+  }, [path, inPanel, onAuthPage, signedIn, recovering, auth.ready, navigate]);
 
-  const dialog = auth.mode && (
-    <AuthDialog key={auth.mode} mode={auth.mode} onMode={auth.open} onClose={auth.close} />
-  );
+  // Descarga por adelantado la pantalla que probablemente se abra después.
+  useEffect(() => {
+    if (!auth.ready) return;
+    if (signedIn) void loadDashboard();
+    else if (auth.available) void loadAuth();
+  }, [auth.ready, auth.available, signedIn]);
 
   if (inPanel) {
     return (
       auth.email && (
-        <>
-          <Dashboard
-            path={path}
-            email={auth.email}
-            provider={auth.provider}
-            homeHref={ROUTES.home}
-            onNavigate={navigate}
-            onSignOut={signOut}
-          />
-          {dialog}
-        </>
+        <Dashboard
+          path={path}
+          email={auth.email}
+          provider={auth.provider}
+          homeHref={ROUTES.home}
+          onNavigate={navigate}
+          onSignOut={signOut}
+        />
       )
     );
   }
 
-  if (path === ROUTES.signUp) {
+  if (onAuthPage) {
+    const entry = authEntry(path, recovering);
     return (
-      <>
-        <SignUpPage
-          onSignIn={() => auth.open("sign-in")}
-          homeHref={ROUTES.home}
-          termsHref={ROUTES.terms}
-          privacyHref={ROUTES.privacy}
-        />
-        {dialog}
-      </>
+      <AuthPage
+        key={entry}
+        entry={entry}
+        links={AUTH_LINKS}
+        onNavigate={navigate}
+        onPasswordSaved={auth.endRecovery}
+      />
     );
   }
 
@@ -101,7 +123,7 @@ function Pages() {
           <AccountButton
             available={auth.available}
             email={auth.email}
-            onSignIn={() => auth.open("sign-in")}
+            onSignIn={() => navigate(ROUTES.signIn)}
             onAccount={() => navigate(ROUTES.dashboard)}
             onSignOut={signOut}
           />
@@ -109,7 +131,6 @@ function Pages() {
       />
       <main>{page()}</main>
       <SiteFooter links={LEGAL_LINKS} />
-      {dialog}
     </>
   );
 }
@@ -122,9 +143,11 @@ const TOAST_STYLE = {
 
 export default function App() {
   return (
-    <>
-      <Pages />
+    <MotionConfig reducedMotion="user">
+      <Suspense fallback={null}>
+        <Pages />
+      </Suspense>
       <Toaster theme="dark" style={TOAST_STYLE} />
-    </>
+    </MotionConfig>
   );
 }

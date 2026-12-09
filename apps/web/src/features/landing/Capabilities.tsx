@@ -1,13 +1,31 @@
 import { SpotlightCard } from "./SpotlightCard";
 
+const LEVELS = [
+  { label: "Entrada", value: "118,40 $", color: "text-b-amber" },
+  { label: "Objetivo", value: "165,00 $", color: "text-b-green" },
+  { label: "Stop", value: "102,00 $", color: "text-b-red" },
+] as const;
+
 function NoteVisual() {
   return (
-    <div className="mt-6 rounded-lg border border-line bg-night/70 p-4 font-mono text-xs leading-relaxed">
-      <p className="text-b-amber">
-        a1f3c9e <span className="text-dim">· tesis/nvda</span>
+    <div className="mt-6 rounded-lg border border-line bg-night/70 p-4 text-sm">
+      <div className="flex items-baseline justify-between gap-4">
+        <p className="font-medium text-white">
+          NVDA <span className="ml-1.5 font-normal text-dim">Nvidia</span>
+        </p>
+        <p className="tabular-nums text-b-green">+14,2 %</p>
+      </div>
+      <p className="mt-2 leading-relaxed text-ink">
+        Compro por el ciclo de inversión en IA. Reviso los márgenes en cada resultado trimestral.
       </p>
-      <p className="mt-2 text-ink">Compro por el ciclo de inversión en IA.</p>
-      <p className="text-dim">Revisar márgenes en cada resultado trimestral.</p>
+      <dl className="mt-4 grid grid-cols-3 gap-3 border-t border-line pt-3">
+        {LEVELS.map((level) => (
+          <div key={level.label}>
+            <dt className="text-xs text-dim">{level.label}</dt>
+            <dd className={`mt-0.5 tabular-nums ${level.color}`}>{level.value}</dd>
+          </div>
+        ))}
+      </dl>
     </div>
   );
 }

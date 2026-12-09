@@ -1,7 +1,7 @@
 const STEPS = [
   {
     title: "Apunta la tesis",
-    text: "Escribe por qué compras y qué esperas. Queda guardada como una rama.",
+    text: "Escribe por qué compras, a qué precio entras y dónde pones el objetivo y el stop.",
     color: "var(--color-b-blue)",
   },
   {

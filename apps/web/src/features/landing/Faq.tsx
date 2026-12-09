@@ -30,7 +30,7 @@ export function Faq() {
       <div className="mt-10 divide-y divide-line border-y border-line">
         {QUESTIONS.map((item) => (
           <details key={item.q} className="group py-5">
-            <summary className="flex cursor-pointer list-none items-center justify-between gap-6 text-lg text-white outline-none marker:hidden focus-visible:text-b-blue [&::-webkit-details-marker]:hidden">
+            <summary className="flex cursor-pointer list-none items-center justify-between gap-6 rounded-sm text-lg text-white marker:hidden focus-visible:text-b-blue focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring [&::-webkit-details-marker]:hidden">
               {item.q}
               <span
                 aria-hidden="true"

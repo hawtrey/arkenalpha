@@ -55,7 +55,7 @@ export function Watchlist({ items }: { items: readonly WatchItem[] }) {
                     <button
                       type="button"
                       onClick={header.column.getToggleSortingHandler()}
-                      className="rounded px-1 text-dim transition-colors hover:text-ink focus-visible:text-white focus-visible:outline-none"
+                      className="rounded px-1 text-dim transition-colors hover:text-ink outline-none focus-visible:text-white focus-visible:ring-2 focus-visible:ring-ring"
                     >
                       {String(header.column.columnDef.header)} {sorted ? ARROW[sorted] : ""}
                     </button>

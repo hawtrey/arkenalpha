@@ -28,6 +28,18 @@ function fill(label: string, value: string) {
   fireEvent.change(screen.getByLabelText(label), { target: { value } });
 }
 
+async function openSignIn() {
+  fireEvent.click(await screen.findByRole("button", { name: "Entrar" }));
+  expect(window.location.pathname).toBe("/entrar");
+  await screen.findByRole("button", { name: "Continuar con correo" });
+}
+
+async function openEmailSignIn() {
+  await openSignIn();
+  fireEvent.click(screen.getByRole("button", { name: "Continuar con correo" }));
+  await screen.findByLabelText("Correo");
+}
+
 test("crear cuenta registra y pide confirmar el correo", async () => {
   auth.signUp.mockResolvedValue({ error: null });
   render(<App />);
@@ -51,7 +63,7 @@ test("crear cuenta registra y pide confirmar el correo", async () => {
 test("un error al entrar se muestra sin cerrar el formulario", async () => {
   auth.signInWithPassword.mockResolvedValue({ error: { code: "invalid_credentials" } });
   render(<App />);
-  fireEvent.click(await screen.findByRole("button", { name: "Entrar" }));
+  await openEmailSignIn();
   fill("Correo", "ana@example.test");
   fill("Contraseña", "mala-clave-123");
   fireEvent.click(screen.getByRole("button", { name: "Iniciar sesión" }));
@@ -71,7 +83,7 @@ test("con sesión se ve el correo y se puede salir", async () => {
 
 test("un campo vacío muestra un aviso propio y no llama a Supabase", async () => {
   render(<App />);
-  fireEvent.click(await screen.findByRole("button", { name: "Entrar" }));
+  await openEmailSignIn();
   fireEvent.click(screen.getByRole("button", { name: "Iniciar sesión" }));
   const alerts = screen.getAllByRole("alert").map((a) => a.textContent);
   expect(alerts).toEqual(["Escribe tu correo.", "Escribe tu contraseña."]);
@@ -81,7 +93,7 @@ test("un campo vacío muestra un aviso propio y no llama a Supabase", async () =
 test("continuar con Google inicia el flujo OAuth hacia la web", async () => {
   auth.signInWithOAuth.mockResolvedValue({ error: null });
   render(<App />);
-  fireEvent.click(await screen.findByRole("button", { name: "Entrar" }));
+  await openSignIn();
   fireEvent.click(screen.getByRole("button", { name: "Continuar con Google" }));
   await waitFor(() =>
     expect(auth.signInWithOAuth).toHaveBeenCalledWith({
@@ -108,12 +120,11 @@ test("la página de registro ofrece Google, GitHub y enlaza los términos", asyn
   expect(hrefs("Política de privacidad")).toEqual(["/privacidad"]);
 });
 
-test("con sesión, /registro vuelve a la portada", async () => {
+test("con sesión, /registro lleva al panel", async () => {
   auth.getSession.mockResolvedValue({ data: { session: { user: { email: "ana@example.test" } } } });
   window.history.replaceState(null, "", "/registro");
   render(<App />);
-  await screen.findByText("ana@example.test");
-  await waitFor(() => expect(window.location.pathname).toBe("/"));
+  await waitFor(() => expect(window.location.pathname).toBe("/panel"));
 });
 
 test("el panel tiene pestañas y la de Descargas enlaza al instalador", async () => {
@@ -168,8 +179,9 @@ test("sin sesión, el panel vuelve a la portada", async () => {
 test("entrar con enlace envía el correo sin crear cuentas nuevas", async () => {
   auth.signInWithOtp.mockResolvedValue({ error: null });
   render(<App />);
-  fireEvent.click(await screen.findByRole("button", { name: "Entrar" }));
+  await openSignIn();
   fireEvent.click(screen.getByRole("button", { name: "Entrar con enlace" }));
+  await screen.findByLabelText("Correo");
   fill("Correo", "ana@example.test");
   fireEvent.click(screen.getByRole("button", { name: "Enviar enlace" }));
   await screen.findByText(/recibirás un enlace/);
