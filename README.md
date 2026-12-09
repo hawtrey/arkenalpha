@@ -1,0 +1,11 @@
+<p align="center">
+  <img src="web/public/logo.svg" alt="Logo de ArkenAlpha" width="200">
+</p>
+
+<h1 align="center">ArkenAlpha</h1>
+
+<p align="center">Cada tesis es una rama.</p>
+
+## Licencia
+
+Software propietario. Todos los derechos reservados; ver [LICENSE](LICENSE).
